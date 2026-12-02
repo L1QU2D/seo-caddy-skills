@@ -2,7 +2,7 @@
   "name": "seo-caddy",
   "owner": {
     "name": "SEO Caddy",
-    "url": "https://seocaddy.com"
+    "url": "https://seocaddy.com/skills"
   },
   "description": "E-E-A-T, query fan-out and top-3 SERP checks for Claude.",
   "plugins": [

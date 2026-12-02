@@ -5,9 +5,9 @@
   "description": "Audit any page the way Google's own guidance does: E-E-A-T and Search Essentials scoring, AI Mode query fan-out coverage, and a match score against the top 3 results.",
   "author": {
     "name": "SEO Caddy",
-    "url": "https://seocaddy.com"
+    "url": "https://seocaddy.com/skills"
   },
-  "homepage": "https://seocaddy.com",
+  "homepage": "https://seocaddy.com/skills",
   "repository": "https://github.com/L1QU2D/seo-caddy-skills",
   "icon": "./assets/icon.png",
   "license": "MIT",
