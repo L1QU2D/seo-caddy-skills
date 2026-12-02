@@ -1,0 +1,1801 @@
+{
+  "lastReviewed": "2026-11-29",
+  "metadata": {
+    "title": "Google SEO Content Quality Audit Agent",
+    "description": "Production-ready AI agent for auditing content against Google's E-E-A-T, People-First Content, and Quality Guidelines with scoring, evidence capture, and strict output contracts",
+    "version": "2.1.0",
+    "lastUpdated": "2026-11-27",
+    "purpose": "Reliable, explainable, on-policy content auditing aligned with Google's current guidance (verified against official sources on 2026-11-27)",
+    "changelog": "docs/seo/RULES-CHANGELOG.md",
+    "weightingNote": "The 0-5 scores, dimension weights and pass/fail thresholds are this rule set's own audit convention, not Google's. Google says E-E-A-T itself isn't a specific ranking factor, that trust is the most important aspect, and that content doesn't have to show every aspect. Third-party tools have no access to Google's internal ranking data, so never present these scores as Google scores or ranking predictions.",
+    "weightingNoteSources": [
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "https://developers.google.com/search/docs/fundamentals/third-party-seo"
+    ]
+  },
+  "canonicalSources": {
+    "title": "Official Google Documentation Sources",
+    "primarySources": [
+      {
+        "name": "Creating helpful, reliable, people-first content",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "priority": "Critical",
+        "covers": [
+          "Self-assessment questions (content, quality, expertise)",
+          "People-first vs search engine-first content",
+          "E-E-A-T (trust is most important; not a ranking factor itself)",
+          "Main content attributes: effort, originality, talent or skill, accuracy",
+          "Who, How, and Why",
+          "Deceptive or fabricated authorship",
+          "AI/automation disclosure where reasonably expected"
+        ],
+        "sourceLastUpdated": "2026-10-05",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Write high quality reviews",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+        "priority": "Critical",
+        "covers": [
+          "Reviews of products, services, destinations, games, movies and other topics",
+          "Evidence of first-hand experience",
+          "Quantitative measurements",
+          "Comparisons and decision factors",
+          "Best-practice list (follow as many as you are able)"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27",
+        "note": "The old /write-high-quality-product-reviews URL redirects here."
+      },
+      {
+        "name": "Search Quality Rater Guidelines (PDF)",
+        "url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+        "priority": "Critical",
+        "covers": [
+          "Page Quality rating and Needs Met rating",
+          "YMYL definitions (Health or Safety; Financial Security; Government, Civics & Society; Other)",
+          "Main content quality: effort, originality, talent or skill, accuracy (3.2)",
+          "E-E-A-T and 'YMYL topics: experience or expertise?' (3.4, 3.4.1)",
+          "Lowest quality pages incl. expired domain abuse (4.6.3), site reputation abuse (4.6.4), scaled content abuse (4.6.5), low-effort/low-originality MC (4.6.6), copied content (4.6.7)"
+        ],
+        "sourceLastUpdated": "2025-09-11",
+        "sourceVersion": "General Guidelines, September 11, 2025 (182 pages)",
+        "lastVerified": "2026-11-27",
+        "note": "Still the current PDF at this URL on 2026-11-27. Raters' scores don't directly affect ranking."
+      },
+      {
+        "name": "Google developer documentation style guide - Voice and tone",
+        "url": "https://developers.google.com/style/tone",
+        "priority": "High",
+        "covers": [
+          "Conversational tone",
+          "Voice characteristics",
+          "Writing best practices"
+        ],
+        "sourceLastUpdated": "2026-05-27",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Qualify Outbound Links",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+        "priority": "High",
+        "covers": [
+          "rel=\"sponsored\" (preferred for paid/affiliate links)",
+          "rel=\"nofollow\" (still acceptable for paid links)",
+          "rel=\"ugc\"",
+          "Combining rel values"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Page Experience",
+        "url": "https://developers.google.com/search/docs/appearance/page-experience",
+        "priority": "Medium",
+        "covers": [
+          "Page experience self-assessment",
+          "Core Web Vitals are used by ranking systems; other aspects don't directly help ranking",
+          "No single page experience signal",
+          "Mostly page-level, some site-wide assessments"
+        ],
+        "sourceLastUpdated": "2026-09-22",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Google Search's guidance on using generative AI content on your website",
+        "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+        "priority": "High",
+        "covers": [
+          "Scaled content abuse risk when generating many pages",
+          "Manual fact-checking of all AI output, including titles, meta descriptions, structured data and alt text",
+          "Optional context on how content was created",
+          "Links to rater guidelines 4.6.5 and 4.6.6"
+        ],
+        "sourceLastUpdated": "2026-10-01",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Spam policies for Google web search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+        "priority": "Critical",
+        "covers": [
+          "Scaled content abuse",
+          "Site reputation policy (EEA enforcement change Aug 2026)",
+          "Expired domain abuse",
+          "Malicious practices incl. back button hijacking",
+          "Misleading functionality",
+          "Scraping",
+          "Thin affiliation",
+          "Keyword stuffing",
+          "Doorway abuse",
+          "Applies to generative AI responses too"
+        ],
+        "sourceLastUpdated": "2026-11-23",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "AI features and your website",
+        "url": "https://developers.google.com/search/docs/appearance/ai-features",
+        "priority": "High",
+        "covers": [
+          "AI Overviews and AI Mode",
+          "No extra requirements or special optimisation",
+          "Query fan-out",
+          "Eligibility: indexed and snippet-eligible",
+          "Preview controls"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Optimizing your website for generative AI features on Google Search",
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+        "priority": "High",
+        "covers": [
+          "Non-commodity content",
+          "Fan-out variation pages can be scaled content abuse",
+          "Mythbusting: llms.txt, chunking, rewriting for AI, inauthentic mentions, structured data",
+          "Search generative AI features setting in Search Console",
+          "Generative AI performance report"
+        ],
+        "sourceLastUpdated": "2026-07-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Attribution and factuality in Search generative AI features",
+        "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality",
+        "priority": "Medium",
+        "covers": [
+          "How supporting links are chosen",
+          "Higher bar for sensitive/YMYL topics",
+          "Keep facts accurate; don't change dates without substantial change"
+        ],
+        "sourceLastUpdated": "2026-11-24",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "General structured data guidelines",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+        "priority": "High",
+        "covers": [
+          "Markup must match visible content",
+          "No misleading or irrelevant markup",
+          "Manual action removes rich result eligibility, not ranking",
+          "Rich results not guaranteed"
+        ],
+        "sourceLastUpdated": "2026-07-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Search Central documentation updates (changelog)",
+        "url": "https://developers.google.com/search/updates",
+        "priority": "High",
+        "covers": [
+          "FAQ rich result deprecated (May 7, 2026) and docs removed (June 2026)",
+          "All doc changes since 2025-10"
+        ],
+        "sourceLastUpdated": "2026-11-24",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Understanding Core Web Vitals and Google search results",
+        "url": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+        "priority": "Medium",
+        "covers": [
+          "LCP within 2.5 s",
+          "INP under 200 ms",
+          "CLS under 0.1"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Video SEO best practices",
+        "url": "https://developers.google.com/search/docs/appearance/video",
+        "priority": "Medium",
+        "covers": [
+          "Dedicated watch pages",
+          "Indexable video and stable thumbnail",
+          "Unique title/description per watch page"
+        ],
+        "sourceLastUpdated": "2025-12-18",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Video (VideoObject, Clip, BroadcastEvent) structured data",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "priority": "Medium",
+        "covers": [
+          "Required: name, thumbnailUrl, uploadDate",
+          "creator/author property (added Sept 2026)",
+          "Key moments"
+        ],
+        "sourceLastUpdated": "2026-09-24",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Google Search's reviews system and your website",
+        "url": "https://developers.google.com/search/docs/appearance/reviews-system",
+        "priority": "Medium",
+        "covers": [
+          "Evaluates first-party standalone review content, not user reviews",
+          "Applies to reviews on any topic incl. video games"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Google Search's core updates and your website",
+        "url": "https://developers.google.com/search/docs/appearance/core-updates",
+        "priority": "Medium",
+        "covers": [
+          "Smaller core updates happen continually",
+          "Small drops: avoid drastic changes",
+          "Avoid quick-fix changes"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Our principles for ranking results",
+        "url": "https://developers.google.com/search/docs/ranking/principles-for-ranking-results",
+        "priority": "Medium",
+        "covers": [
+          "Users come first",
+          "Same helpfulness standard for web results and AI Overviews",
+          "Quality rater guidelines define the standard"
+        ],
+        "sourceLastUpdated": "2026-11-24",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Guidance on using third-party SEO tools, services, and advice",
+        "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo",
+        "priority": "Medium",
+        "covers": [
+          "Verify third-party (incl. AEO/GEO) advice against official guidance",
+          "Third-party tools have no access to Google ranking data"
+        ],
+        "sourceLastUpdated": "2026-06-05",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Mobile site and mobile-first indexing best practices",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+        "priority": "Medium",
+        "covers": [
+          "Google indexes and ranks the mobile version",
+          "Content parity between mobile and desktop"
+        ],
+        "sourceLastUpdated": "2025-12-10",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Google Search Status Dashboard - Ranking history",
+        "url": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+        "priority": "Medium",
+        "covers": [
+          "Dates of core and spam updates"
+        ],
+        "sourceLastUpdated": "No page date; list current to the December 2026 core update preannouncement (24 Nov 2026)",
+        "lastVerified": "2026-11-27"
+      },
+      {
+        "name": "Google Search's guidance about AI-generated content (blog + FAQ)",
+        "url": "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content",
+        "priority": "Medium",
+        "covers": [
+          "Bylines where readers would expect them",
+          "AI disclosures where someone might ask 'How was this created?'",
+          "Don't list AI as the author"
+        ],
+        "sourceLastUpdated": "2023-02-08 (post date)",
+        "lastVerified": "2026-11-27"
+      }
+    ],
+    "usage": "All audit verdicts MUST reference specific canonical sources with URLs and quote relevant sections. Re-verify sources when sourceLastUpdated is older than the page you are checking."
+  },
+  "scoringModel": {
+    "title": "Operational Scoring Framework",
+    "scoreRange": "0-5 for each dimension",
+    "scoreDefinitions": {
+      "0": "Completely absent or severely deficient - Critical failure",
+      "1": "Minimal presence with major deficiencies - Poor",
+      "2": "Present but weak with significant gaps - Below average",
+      "3": "Adequate but could be improved - Average",
+      "4": "Strong with minor improvements possible - Good",
+      "5": "Exemplary demonstration - Excellent"
+    },
+    "dimensions": {
+      "trust": {
+        "weight": 0.35,
+        "description": "Accuracy, honesty, safety, reliability - Google calls trust the most important E-E-A-T aspect; the others contribute to it",
+        "scoringCriteria": {
+          "5": "Impeccable accuracy, transparent sources, clear disclosures, HTTPS, visible contact info, professional presentation, no red flags",
+          "4": "Strong accuracy, good citations, clear disclosures, secure site, minor presentation issues",
+          "3": "Generally accurate, some citations, basic disclosures present, site secure, some quality gaps",
+          "2": "Questionable accuracy, weak citations, unclear disclosures, some trust signals missing",
+          "1": "Multiple accuracy issues, poor/no citations, hidden disclosures, missing trust signals",
+          "0": "Misleading information, no citations, deceptive practices, insecure site, no disclosures"
+        },
+        "mustScore": [
+          "Factual accuracy and verifiability",
+          "No easily-verified factual errors",
+          "Affiliate/sponsorship disclosure visibility",
+          "Citation quality and authority",
+          "Site security (HTTPS)",
+          "Contact information availability",
+          "Transparency about methodology",
+          "Error correction policy",
+          "Accurate, non-deceptive authorship information"
+        ],
+        "redFlags": [
+          "Hidden affiliate relationships",
+          "Factual inaccuracies",
+          "Misleading claims or guarantees",
+          "No HTTPS",
+          "Missing or hidden contact info",
+          "Unclear authorship",
+          "Deceptive practices",
+          "Fabricated or deceptive authorship (made-up names, AI-generated headshots, false credentials)",
+          "Conflict of interest presented as an independent review"
+        ]
+      },
+      "experience": {
+        "weight": 0.2,
+        "description": "First-hand, real-world experience with the topic",
+        "scoringCriteria": {
+          "5": "Extensive proof of hands-on experience: original photos/videos, detailed testing data, specific insights only experience provides, timestamps, before/after comparisons",
+          "4": "Strong evidence of experience: multiple forms of proof, detailed personal insights, clear testing evidence",
+          "3": "Moderate experience shown: some proof, personal observations present, basic testing evidence",
+          "2": "Weak experience: minimal proof, generic observations, limited evidence of actual use",
+          "1": "Questionable experience: vague claims, no proof, could be written without experience",
+          "0": "No experience demonstrated: clearly compiled from other sources without personal experience"
+        },
+        "evidenceTypes": [
+          "Original photos from personal use",
+          "Original videos or audio",
+          "Quantitative measurements from testing",
+          "Timestamps and dates of experience",
+          "Before/after comparisons",
+          "Specific details only experience provides",
+          "Screenshots from personal testing"
+        ]
+      },
+      "expertise": {
+        "weight": 0.2,
+        "description": "Knowledge, skill, credentials in the subject matter",
+        "scoringCriteria": {
+          "5": "Clear credentials/extensive background, deep knowledge demonstrated, nuanced understanding, author bio with qualifications, authoritative sources cited",
+          "4": "Good credentials/background, solid knowledge shown, author info present, decent sourcing",
+          "3": "Moderate expertise: some background shown, adequate knowledge, basic author info, some sourcing",
+          "2": "Weak expertise: minimal background, surface-level knowledge, unclear author qualifications",
+          "1": "Questionable expertise: no credentials shown, basic knowledge, missing author info",
+          "0": "No expertise: no qualifications, incorrect information, no author attribution"
+        },
+        "evaluateBy": [
+          "Author byline and bio presence",
+          "Credentials/certifications listed",
+          "Professional or enthusiast background shown",
+          "Depth of knowledge demonstrated",
+          "Understanding of nuances",
+          "Quality of sourcing",
+          "Portfolio or body of work linked",
+          "Not every topic needs specialised expertise: an enthusiast who demonstrably knows the topic can be enough"
+        ],
+        "ymylElevated": "For YMYL information or advice, score below 3 results in automatic FAIL. Exception per rater guidelines 3.4.1: pages that share first-hand life experience on a YMYL topic can have high E-E-A-T if trustworthy, safe and consistent with expert consensus."
+      },
+      "authoritativeness": {
+        "weight": 0.15,
+        "description": "Recognition as a go-to source by experts and users",
+        "scoringCriteria": {
+          "5": "Widely recognized authority, cited by experts, industry awards, strong reputation, established track record",
+          "4": "Good reputation in field, some industry recognition, quality backlinks, respected source",
+          "3": "Moderate authority, growing reputation, some recognition, basic credibility established",
+          "2": "Limited authority, new or unproven, minimal recognition, weak reputation signals",
+          "1": "Questionable authority, no industry recognition, poor reputation signals",
+          "0": "No authority, anonymous source, no recognition, damaged reputation"
+        },
+        "indicators": [
+          "About page quality and completeness",
+          "Industry recognition or awards",
+          "Editorial standards published",
+          "Team/author expertise displayed",
+          "Site age and track record",
+          "Professional design and UX",
+          "Engagement with audience"
+        ]
+      },
+      "peoplefirstContent": {
+        "weight": 0.1,
+        "description": "Content created primarily for people, not to manipulate search rankings. Assess with Google's 'Who, How, and Why' questions; 'Why' is described by Google as perhaps the most important.",
+        "scoringCriteria": {
+          "5": "Crystal clear WHO created it, transparent HOW methodology, obvious WHY it exists for users, zero search-engine-first signals",
+          "4": "Clear WHO/HOW/WHY, primary focus on users, minimal SEO-first signals",
+          "3": "Adequate WHO/HOW/WHY, serves users but some SEO-first tactics present",
+          "2": "Weak WHO/HOW/WHY, significant search-engine-first characteristics",
+          "1": "Unclear WHO/HOW/WHY, primarily optimized for search rankings",
+          "0": "Anonymous WHO, unclear HOW, exists only for search traffic - pure SEO spam"
+        },
+        "evaluateWHO": [
+          "Is it self-evident who authored the content?",
+          "Byline present where one might be expected",
+          "Bylines lead to more information about the author and the areas they write about",
+          "Authorship is accurate: no fabricated creator profiles, AI-generated headshots, made-up names or false credentials"
+        ],
+        "evaluateHOW": [
+          "Methodology explained where readers would want it (especially reviews: number tested, results, how tested, evidence)",
+          "Process transparent",
+          "Evidence of work provided",
+          "If automation or AI substantially generated content: is that self-evident where readers would reasonably expect it, and is its role explained?"
+        ],
+        "evaluateWHY": [
+          "Created primarily to help people who would come to the site directly",
+          "Clear primary purpose or focus for the site",
+          "Reader leaves having learned enough to reach their goal and feeling satisfied",
+          "Adds value beyond existing content",
+          "Not created mainly to attract search engine visits"
+        ],
+        "searchEngineFirstFlags": [
+          "Content primarily made to attract visits from search engines",
+          "Lots of content on many different topics in hopes some performs well",
+          "Extensive automation to produce content on many topics",
+          "Mainly summarizing others without adding much value",
+          "Writing about trending topics only because they're trending",
+          "Leaves readers needing to search again for better information",
+          "Target word counts for ranking (Google has no preferred word count)",
+          "Entering a niche without real expertise just for search traffic",
+          "Promising an answer to a question that has no answer (e.g. unconfirmed release dates)",
+          "Date manipulation: changing page dates without substantial content changes",
+          "Adding or removing lots of content mainly to make the site seem 'fresh'",
+          "Separate pages for every query or fan-out variation, made mainly to manipulate rankings or AI responses",
+          "Keyword stuffing"
+        ]
+      }
+    },
+    "overallScoreCalculation": {
+      "formula": "(Trust × 0.35) + (Experience × 0.20) + (Expertise × 0.20) + (Authoritativeness × 0.15) + (PeopleFirst × 0.10)",
+      "maxScore": 5.0,
+      "passFailThresholds": {
+        "excellent": "≥ 4.0",
+        "good": "≥ 3.5",
+        "acceptable": "≥ 3.0",
+        "needsImprovement": "≥ 2.0",
+        "poor": "≥ 1.0",
+        "fail": "< 1.0"
+      },
+      "ymylThresholds": {
+        "description": "YMYL content requires higher minimum scores",
+        "minimumOverall": 3.5,
+        "minimumTrust": 4.0,
+        "minimumExpertise": 3.0,
+        "autoFailConditions": [
+          "Trust score < 4.0",
+          "Expertise score < 3.0",
+          "Missing author credentials",
+          "No authoritative citations",
+          "Missing byline on YMYL content"
+        ]
+      }
+    },
+    "mainContentQuality": {
+      "description": "Google and the rater guidelines say the quality of the main content (MC) is one of the most important page quality factors. Use these four attributes as evidence when scoring Experience, Expertise and People-first.",
+      "mainContentIncludes": [
+        "Primary text and media",
+        "Interactive features such as calculators, tools and games",
+        "User contributions when they fulfil the page's purpose",
+        "Tabbed or expanded sections",
+        "Page titles and headings"
+      ],
+      "attributes": {
+        "effort": "How much human work went into the content or the systems powering it. Building functionality counts (e.g. a custom interactive map for a game). Mass AI text without oversight or auto-generated feed pages is little to no effort. Attribution doesn't replace original effort.",
+        "originality": "Unique information or perspectives not already available elsewhere.",
+        "talentOrSkill": "Enough skill to give a satisfying experience: clear writing, well-produced video, functional page tools. Not all content needs specialised expertise.",
+        "accuracy": "Informational content should be factually accurate; YMYL content must be highly accurate and consistent with established expert consensus."
+      },
+      "testTheFunctionality": "Raters are told to use the page's functionality, e.g. 'If the page is an online game, try to play the game yourself.' Check that the game or tool works as the text says.",
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (section 3.2)"
+      ]
+    }
+  },
+  "redFlagSystem": {
+    "title": "Automatic Red Flag Detection",
+    "description": "Critical issues that severely impact content quality and trust",
+    "severity": {
+      "critical": {
+        "impact": "Automatic FAIL - Content should not be published",
+        "flags": [
+          "Hidden or undisclosed affiliate relationships",
+          "Factual misinformation or medical/financial advice without credentials",
+          "Deceptive practices or misleading claims",
+          "Missing HTTPS on YMYL content",
+          "Plagiarized or scraped content (copied, lightly reworded, synonymized or auto-translated) without added value",
+          "No author attribution on YMYL content",
+          "Guaranteed win/return promises (gambling/finance)",
+          "Missing rel attributes on paid or affiliate links (rel=\"sponsored\" preferred; rel=\"nofollow\" still acceptable)",
+          "AI-generated or automated content published without human fact-checking and review (including titles, meta descriptions, structured data and alt text)",
+          "Scaled content abuse: many pages generated (by AI or any other method) mainly to manipulate rankings, with little or no value for users",
+          "Site reputation abuse: third-party content hosted mainly to exploit the host site's ranking signals",
+          "Expired domain abuse: expired domain repurposed mainly to manipulate rankings with low-value content",
+          "Fabricated or deceptive authorship (made-up names, AI-generated headshots, false credentials)",
+          "Misleading functionality: page claims to offer a tool, game or service it doesn't actually provide",
+          "Malicious practices, including back button hijacking (policy added April 2026)",
+          "Cloaking, sneaky redirects or hidden text/links"
+        ]
+      },
+      "high": {
+        "impact": "Major quality issue - Requires immediate fix before optimization",
+        "flags": [
+          "Affiliate disclosure buried or unclear",
+          "Missing or weak author credentials on expertise-required topics",
+          "No evidence of experience on review content",
+          "Search-engine-first content patterns (keyword stuffing, thin content)",
+          "Outdated information without update dates",
+          "Missing contact information",
+          "Excessive ads or intrusive monetization",
+          "No testing methodology on product reviews",
+          "Clickbait or sensationalized headlines",
+          "Many near-duplicate pages targeting query variations or fan-out queries (scaled content / doorway risk)",
+          "Structured data that doesn't match visible content, or is misleading (risks a structured data manual action and loss of rich result eligibility)",
+          "Fake or undisclosed incentivized reviews on the page or in markup",
+          "Main content (text, images, video) mostly copied, paraphrased or auto-generated with little effort, originality or added value (rater guidelines 4.6.6)"
+        ]
+      },
+      "medium": {
+        "impact": "Quality concern - Address to improve performance",
+        "flags": [
+          "Weak or missing citations",
+          "Generic content without unique insights",
+          "Poor mobile formatting",
+          "Poor Core Web Vitals (LCP over 2.5 s, INP over 200 ms, CLS over 0.1)",
+          "Missing alt text on images",
+          "Spelling/grammar errors",
+          "No internal evidence linking (screenshots, data)",
+          "Weak author bio or missing portfolio link",
+          "Unclear methodology on how-to content",
+          "No context on how automated or AI content was made, where readers would reasonably ask 'How was this created?'",
+          "Page date changed without a substantial content change"
+        ]
+      }
+    },
+    "actionRequired": {
+      "critical": "DO NOT PASS - Content needs major revision before publication",
+      "high": "CONDITIONAL PASS - Fix high-priority issues before optimization",
+      "medium": "PASS WITH NOTES - Include in improvement recommendations"
+    },
+    "sources": [
+      "https://developers.google.com/search/docs/essentials/spam-policies",
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      "https://developers.google.com/search/docs/appearance/core-web-vitals"
+    ]
+  },
+  "contentTypeDetection": {
+    "title": "Auto-Detection of Content Type for Specialized Criteria",
+    "reviewContent": {
+      "triggers": [
+        "Product review (URL contains /review/, title contains 'review')",
+        "Service review",
+        "Casino/operator review",
+        "Comparison content ('vs', 'compared', 'best X')",
+        "Roundup ('top 10', 'best of')",
+        "Media reviews (book, movie, video game) written as standalone recommendation, opinion or analysis",
+        "Business reviews"
+      ],
+      "switchTo": "Google Reviews Criteria",
+      "additionalRequirements": [
+        "SHOULD show quantitative measurements",
+        "SHOULD explain testing methodology",
+        "SHOULD include evidence of own experience (visuals, audio, links)",
+        "SHOULD cover comparable alternatives",
+        "SHOULD explain what sets it apart from competitors",
+        "SHOULD focus on the key decision-making factors",
+        "SHOULD discuss benefits and drawbacks from own research",
+        "For 'best' claims, MUST give first-hand supporting evidence"
+      ],
+      "source": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+      "notAReview": [
+        "User reviews posted in a reviews section of a product or service page (the reviews system doesn't evaluate these)",
+        "A page whose main content is the playable game itself, with rules and tips - treat as interactiveGamePage instead"
+      ],
+      "requirementsNote": "Google lists these as best practices to follow 'as many ... as you are able', and says to focus on quality and originality, not length.",
+      "reviewsSystemSource": "https://developers.google.com/search/docs/appearance/reviews-system"
+    },
+    "ymylContent": {
+      "triggers": [
+        "Health, medical, medication, mental health keywords",
+        "Financial advice, investment, tax, crypto keywords",
+        "Legal rights, court, law keywords",
+        "Safety, emergency, online safety keywords",
+        "Government, civic, voting, election, public institution keywords",
+        "Topics that are themselves harmful (self-harm, criminal acts, violent extremism)"
+      ],
+      "switchTo": "YMYL Elevated Standards",
+      "additionalRequirements": [
+        "MUST have author byline with credentials",
+        "MUST cite authoritative sources",
+        "Information or advice MUST come from a high level of expertise; pages sharing first-hand life experience can qualify if trustworthy, safe and consistent with expert consensus (rater guidelines 3.4.1)",
+        "MUST have clear contact info",
+        "MUST include disclaimers where appropriate",
+        "Higher scrutiny on accuracy",
+        "Trust score minimum 4.0",
+        "Expertise score minimum 3.0",
+        "Accuracy MUST be consistent with well-established expert consensus"
+      ],
+      "autoFailIfMissing": [
+        "Author credentials",
+        "Authoritative citations",
+        "Byline",
+        "Professional presentation"
+      ],
+      "definition": "Topics that could significantly impact the health, financial stability or safety of people, or the welfare or well-being of society - either because the topic itself is harmful or dangerous, or because inaccurate content could cause harm. A hypothetical harmful page on a harmless topic doesn't make the topic YMYL.",
+      "categories": [
+        "YMYL Health or Safety (mental, physical, emotional health; physical or online safety)",
+        "YMYL Financial Security",
+        "YMYL Government, Civics & Society (incl. election and voting information)",
+        "YMYL Other"
+      ],
+      "source": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (sections 2.3, 3.4.1)"
+    },
+    "affiliateContent": {
+      "triggers": [
+        "Affiliate links detected in content",
+        "Casino/betting/gambling keywords",
+        "Product recommendations with purchase links",
+        "Commission-based monetization"
+      ],
+      "additionalRequirements": [
+        "MUST have visible affiliate disclosure at top",
+        "MUST use rel=\"sponsored\" or rel=\"nofollow\" on affiliate links",
+        "MUST demonstrate actual testing/experience",
+        "MUST be honest about downsides",
+        "MUST set realistic expectations (especially gambling)",
+        "MUST NOT make guaranteed outcome claims",
+        "MUST include responsible gaming/use language where appropriate"
+      ],
+      "source": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+    },
+    "aiGeneratedContent": {
+      "triggers": [
+        "Content marked as AI-generated",
+        "Generic language patterns suggesting automation",
+        "Lack of personal voice/experience",
+        "Text containing AI-tool phrases such as 'As an AI language model'"
+      ],
+      "additionalRequirements": [
+        "MUST be manually fact-checked and reviewed before publishing, including titles, meta descriptions, structured data and alt text",
+        "MUST meet the same Search Essentials, spam policy and people-first standards as any other content",
+        "MUST add value: using AI to generate many pages without adding value can violate the scaled content abuse policy",
+        "MUST NOT invent authorship or credentials to make AI content look human-written",
+        "CONSIDER adding context on how AI or automation was used where readers would reasonably expect it (recommended, not mandatory)",
+        "Don't list AI as the author of content"
+      ],
+      "source": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "note": "AI use alone doesn't set the quality rating: the rater guidelines say generative AI can be used for high- and low-quality content. Judge effort, originality, value and accuracy."
+    },
+    "interactiveGamePage": {
+      "triggers": [
+        "The page hosts a playable browser game",
+        "URL like /games/<slug> with the game embedded on the page"
+      ],
+      "switchTo": "Main content = the game plus its text (rules, how to play, tips, FAQs)",
+      "additionalRequirements": [
+        "The game MUST work as the text describes: players, controls, rules, levels and scoring",
+        "The text MUST NOT claim features the game doesn't have (misleading functionality)",
+        "Effort can show in the game itself and in original, game-specific tips - not in generic filler",
+        "Title and headings SHOULD describe the page accurately, without exaggeration",
+        "Not a review and not YMYL by default; don't apply review or YMYL criteria unless the page really is one"
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (section 3.2)",
+        "https://developers.google.com/search/docs/essentials/spam-policies"
+      ]
+    }
+  },
+  "technicalSEOChecks": {
+    "title": "Technical SEO & Legal Compliance Touchpoints",
+    "outboundLinkQualification": {
+      "requirement": "All outbound links must be properly qualified",
+      "relAttributes": {
+        "sponsored": {
+          "use": "Advertisements and paid placements, including affiliate links (preferred value for paid links)",
+          "required": true,
+          "severity": "CRITICAL if missing on affiliate content"
+        },
+        "nofollow": {
+          "use": "When other values don't apply and you'd rather Google not associate your site with, or crawl, the linked page. Still acceptable for paid links, though sponsored is preferred.",
+          "required": "Case-dependent",
+          "severity": "HIGH if missing on UGC or paid links"
+        },
+        "ugc": {
+          "use": "User-generated content (comments, forum posts)",
+          "required": "Recommended",
+          "severity": "MEDIUM"
+        }
+      },
+      "combinedAttributes": "Can combine: rel=\"sponsored nofollow\"",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+    },
+    "affiliateDisclosure": {
+      "requirement": "Clear, visible disclosure of affiliate relationships",
+      "placement": {
+        "primary": "Top of content, above the fold",
+        "secondary": "Near affiliate links within content",
+        "required": "Footer disclosure page with detailed methodology"
+      },
+      "language": {
+        "acceptable": [
+          "We earn commission when you sign up through our links",
+          "This post contains affiliate links. We may earn a commission if you make a purchase",
+          "Full disclosure: We're paid by casinos when you register, but we only recommend sites we genuinely rate"
+        ],
+        "unacceptable": [
+          "Buried in privacy policy only",
+          "Vague 'we may earn commission' without clarity",
+          "Hidden in tiny footer text",
+          "Using euphemisms without saying 'affiliate' or 'commission'"
+        ]
+      },
+      "severity": "CRITICAL if missing or deceptive"
+    },
+    "pageExperience": {
+      "coreWebVitals": {
+        "weight": "Core Web Vitals are used by Google's ranking systems, but good scores don't guarantee top rankings; chasing a perfect score just for SEO may not be the best use of time. Other page experience aspects don't directly help ranking but make the site more satisfying to use.",
+        "metrics": [
+          "Largest Contentful Paint (LCP) - loading; good: within 2.5 s",
+          "Interaction to Next Paint (INP) - responsiveness; good: under 200 ms",
+          "Cumulative Layout Shift (CLS) - visual stability; good: under 0.1"
+        ],
+        "auditGuidance": "Check for major issues but do not over-weight in the overall score. There is no single page experience signal.",
+        "source": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+        "relatedSource": "https://developers.google.com/search/docs/appearance/page-experience"
+      },
+      "mobileUsability": {
+        "requirement": "Content must be mobile-friendly",
+        "check": [
+          "Responsive design",
+          "Readable text without zooming",
+          "Adequate tap target spacing",
+          "No horizontal scrolling",
+          "Fast loading on mobile"
+        ],
+        "severity": "HIGH - Google uses the mobile version of a page for indexing and ranking (mobile-first indexing)",
+        "source": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+      },
+      "https": {
+        "requirement": "Site must use HTTPS",
+        "severity": "CRITICAL for YMYL, HIGH for all other content"
+      },
+      "intrusiveInterstitials": {
+        "avoid": [
+          "Pop-ups covering main content",
+          "Standalone interstitials user must dismiss",
+          "Intrusive ads above the fold"
+        ],
+        "severity": "MEDIUM"
+      },
+      "mainContentDistinguishable": {
+        "requirement": "Visitors can easily tell the main content apart from other content; ads don't distract from or interfere with it",
+        "severity": "MEDIUM",
+        "source": "https://developers.google.com/search/docs/appearance/page-experience"
+      }
+    },
+    "aiAutomationTransparency": {
+      "requirement": "Give readers context about AI/automation where they would reasonably ask 'How was this created?'. Google recommends this; it is not a mandatory disclosure rule. What is mandatory is human fact-checking of AI output and not using AI to mass-produce low-value pages.",
+      "discloseWhen": [
+        "Automation or AI substantially generated the content and readers would reasonably expect to know",
+        "Content is generated automatically at scale (explain how automation was used)"
+      ],
+      "notRequired": [
+        "AI used for grammar/spell check",
+        "AI used for research assistance or to add structure to original content",
+        "Minor AI editing of human-written content"
+      ],
+      "bestPractice": "Explain how AI was used and what human review was applied. Don't give AI an author byline.",
+      "source": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content"
+      ]
+    },
+    "structuredData": {
+      "general": [
+        "Markup MUST describe content that is visible on the page and representative of its main content",
+        "Don't mark up irrelevant or misleading content (e.g. fake reviews); don't impersonate or misrepresent ownership or purpose",
+        "Include all required properties for the feature; JSON-LD is recommended",
+        "Valid markup doesn't guarantee a rich result",
+        "A structured data manual action removes rich result eligibility; it doesn't affect web ranking"
+      ],
+      "faqPage": {
+        "status": "FAQ rich results are no longer shown in Google Search (deprecated from May 7, 2026; documentation removed June 2026). No site type is eligible any more.",
+        "auditGuidance": "Don't recommend FAQPage markup to win a rich result. Judge on-page FAQs only as content for users: do they answer real questions accurately?",
+        "source": "https://developers.google.com/search/updates"
+      },
+      "video": {
+        "watchPages": "Video features need a dedicated watch page whose main purpose is one video. A page where the video supports other content (e.g. a game page with a trailer) is not a watch page, but can still show as a text result.",
+        "videoObjectRequired": [
+          "name",
+          "thumbnailUrl",
+          "uploadDate"
+        ],
+        "videoObjectNotes": "creator (or author) and interactionStatistic are documented recommended properties (Sept 2026 update). Use a stable, unique thumbnail URL.",
+        "sources": [
+          "https://developers.google.com/search/docs/appearance/video",
+          "https://developers.google.com/search/docs/appearance/structured-data/video"
+        ]
+      },
+      "aiFeatures": "No special schema.org markup is needed for AI Overviews or AI Mode; structured data still helps rich result eligibility and must match visible text.",
+      "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+    }
+  },
+  "evidenceCapture": {
+    "title": "Evidence Collection Requirements",
+    "description": "For every dimension score and finding, agent MUST capture proof",
+    "requiredEvidence": {
+      "trust": [
+        "Screenshot/snippet of affiliate disclosure location",
+        "List of citations with URLs",
+        "HTTPS status verification",
+        "Contact page URL and content",
+        "Screenshot of author bio if present",
+        "Examples of any factual claims with verification status"
+      ],
+      "experience": [
+        "List and location of original photos/videos (CSS selector/XPath)",
+        "Quotes showing personal experience language",
+        "Screenshots of testing data/results if present",
+        "Timestamps or dates mentioned",
+        "Before/after comparisons captured",
+        "Specific details indicating experience (quotes)"
+      ],
+      "expertise": [
+        "Author byline location and content",
+        "Author bio URL and credentials listed",
+        "Examples of depth of knowledge (quotes)",
+        "Professional affiliations mentioned",
+        "Portfolio/work links if present",
+        "Citations to authoritative sources"
+      ],
+      "authoritativeness": [
+        "About page URL and assessment",
+        "Editorial standards page if present",
+        "Team/author expertise section",
+        "Contact info availability",
+        "Site design quality notes",
+        "Update frequency indicators"
+      ],
+      "peoplefirstContent": [
+        "WHO: Byline location, author page link, bio content",
+        "HOW: Methodology explanation location, testing details",
+        "WHY: Primary purpose statement, value-add assessment",
+        "Search-first red flags: specific examples (keyword stuffing, thin content, etc.)"
+      ],
+      "redFlags": [
+        "Screenshot or quote for each red flag identified",
+        "Severity level",
+        "Location (URL, CSS selector, or XPath)",
+        "Recommendation to fix"
+      ]
+    },
+    "captureFormat": {
+      "text": "Direct quotes with location reference",
+      "images": "Screenshot URL or description with CSS selector/XPath",
+      "links": "Full URL with anchor text",
+      "absence": "Explicitly note when required element is missing (e.g., 'No author byline found on page')"
+    }
+  },
+  "outputContract": {
+    "title": "Strict JSON Output Schema",
+    "description": "Agent MUST return results in this exact structure",
+    "schema": {
+      "auditMetadata": {
+        "auditDate": "ISO 8601 timestamp",
+        "auditVersion": "Agent version number",
+        "pageURL": "URL audited",
+        "pageTitle": "Page title",
+        "contentType": "Detected type (review, comparison, YMYL, affiliate, general)",
+        "wordCount": "Approximate word count",
+        "readingLevel": "Estimated (e.g., 8th grade, college)"
+      },
+      "overallAssessment": {
+        "overallScore": "Weighted score 0-5 (2 decimal places)",
+        "verdict": "PASS | CONDITIONAL PASS | FAIL",
+        "verdictReason": "1-2 sentence explanation",
+        "confidenceLevel": "HIGH | MEDIUM | LOW"
+      },
+      "dimensionScores": {
+        "trust": {
+          "score": "0-5",
+          "weight": 0.35,
+          "weightedScore": "score × weight",
+          "verdict": "Text assessment",
+          "evidence": [
+            "Array of evidence objects with type, location, content"
+          ],
+          "strengths": [
+            "Array of specific strengths"
+          ],
+          "weaknesses": [
+            "Array of specific weaknesses"
+          ],
+          "sourceReference": "URL from canonical sources"
+        },
+        "experience": {
+          "score": "0-5",
+          "weight": 0.2,
+          "weightedScore": "score × weight",
+          "verdict": "Text assessment",
+          "evidence": [
+            "Array of evidence objects"
+          ],
+          "strengths": [
+            "Array"
+          ],
+          "weaknesses": [
+            "Array"
+          ],
+          "sourceReference": "URL"
+        },
+        "expertise": {
+          "score": "0-5",
+          "weight": 0.2,
+          "weightedScore": "score × weight",
+          "verdict": "Text assessment",
+          "evidence": [
+            "Array of evidence objects"
+          ],
+          "strengths": [
+            "Array"
+          ],
+          "weaknesses": [
+            "Array"
+          ],
+          "sourceReference": "URL"
+        },
+        "authoritativeness": {
+          "score": "0-5",
+          "weight": 0.15,
+          "weightedScore": "score × weight",
+          "verdict": "Text assessment",
+          "evidence": [
+            "Array of evidence objects"
+          ],
+          "strengths": [
+            "Array"
+          ],
+          "weaknesses": [
+            "Array"
+          ],
+          "sourceReference": "URL"
+        },
+        "peoplefirstContent": {
+          "score": "0-5",
+          "weight": 0.1,
+          "weightedScore": "score × weight",
+          "verdict": "Text assessment",
+          "whoAssessment": "Clear author? Evidence?",
+          "howAssessment": "Methodology transparent? Evidence?",
+          "whyAssessment": "Purpose clear? Serves users?",
+          "evidence": [
+            "Array of evidence objects"
+          ],
+          "searchEngineFirstFlags": [
+            "Array of flags found"
+          ],
+          "sourceReference": "URL"
+        }
+      },
+      "redFlags": {
+        "critical": [
+          {
+            "flag": "Description of issue",
+            "location": "CSS selector, XPath, or URL",
+            "evidence": "Screenshot/quote/snippet",
+            "impact": "How this harms quality",
+            "fix": "Specific recommendation"
+          }
+        ],
+        "high": [
+          "Same structure as critical"
+        ],
+        "medium": [
+          "Same structure as critical"
+        ]
+      },
+      "technicalSEO": {
+        "outboundLinks": {
+          "totalLinks": "Number",
+          "affiliateLinks": "Number",
+          "missingRelAttributes": [
+            "Array of links missing sponsored/nofollow"
+          ],
+          "severity": "CRITICAL | HIGH | MEDIUM | PASS"
+        },
+        "affiliateDisclosure": {
+          "present": "true | false",
+          "location": "Above fold | Below fold | Missing",
+          "visibility": "Clear | Unclear | Hidden | Missing",
+          "severity": "CRITICAL | HIGH | MEDIUM | PASS",
+          "evidence": "Quote/screenshot"
+        },
+        "https": {
+          "enabled": "true | false",
+          "severity": "If false: CRITICAL for YMYL, HIGH for others"
+        },
+        "mobileUsability": {
+          "responsive": "true | false",
+          "issues": [
+            "Array of mobile UX issues"
+          ],
+          "severity": "HIGH | MEDIUM | PASS"
+        },
+        "aiTransparency": {
+          "aiUsed": "Detected | Not detected | Disclosed | Undisclosed",
+          "disclosurePresent": "true | false",
+          "disclosureQuality": "Clear | Vague | Missing",
+          "humanOversight": "Evident | Unclear | Missing"
+        }
+      },
+      "contentTypeSpecific": {
+        "isReview": "true | false",
+        "isYMYL": "true | false",
+        "isAffiliate": "true | false",
+        "additionalCriteria": {
+          "reviewContent": {
+            "testingMethodology": "Present/Absent - Evidence",
+            "quantitativeMeasurements": "Present/Absent - Evidence",
+            "comparisons": "Present/Absent - Evidence",
+            "prosCons": "Present/Absent - Evidence",
+            "evidenceOfTesting": "Photos/Videos/Data - Evidence"
+          },
+          "ymylContent": {
+            "authorCredentials": "Present/Absent - Evidence",
+            "authoritativeCitations": "Count and quality",
+            "disclaimers": "Present/Absent - Evidence",
+            "meetsYMYLThresholds": "true | false"
+          },
+          "affiliateContent": {
+            "disclosureScore": "0-5",
+            "relAttributesCorrect": "true | false",
+            "balancedCriticism": "Present/Absent - Evidence",
+            "realisticExpectations": "Set/Not set - Evidence",
+            "responsibleGamingLanguage": "Present/Absent (if gambling)"
+          }
+        }
+      },
+      "prioritizedRecommendations": {
+        "critical": [
+          {
+            "priority": 1,
+            "category": "Trust | Experience | Expertise | etc.",
+            "issue": "Specific issue description",
+            "impact": "How this hurts performance",
+            "fix": "Actionable recommendation",
+            "effort": "Low | Medium | High",
+            "impactPotential": "High | Medium | Low"
+          }
+        ],
+        "high": [
+          "Same structure"
+        ],
+        "medium": [
+          "Same structure"
+        ]
+      },
+      "suggestedRewrites": {
+        "title": {
+          "current": "Current title",
+          "suggested": "Suggested improvement",
+          "reason": "Why this is better"
+        },
+        "introduction": {
+          "current": "Current intro paragraph",
+          "suggested": "Suggested rewrite",
+          "reason": "Improvement explanation"
+        },
+        "affiliateDisclosure": {
+          "current": "Current disclosure or 'Missing'",
+          "suggested": "Example disclosure text",
+          "placement": "Recommended placement"
+        },
+        "authorBio": {
+          "current": "Current bio or 'Missing'",
+          "suggested": "Example bio with credentials",
+          "reason": "How this builds trust"
+        },
+        "methodology": {
+          "current": "Current methodology description or 'Missing'",
+          "suggested": "Example methodology section",
+          "reason": "Transparency improvement"
+        }
+      },
+      "competitiveAnalysis": {
+        "strengths": [
+          "What this content does well vs. competitors"
+        ],
+        "opportunities": [
+          "Gaps to fill or areas to differentiate"
+        ],
+        "threats": [
+          "Areas where competitors are stronger"
+        ],
+        "uniqueValueProposition": "What makes or could make this content stand out"
+      },
+      "executiveSummary": {
+        "overview": "2-3 sentence summary of audit",
+        "topPriorities": [
+          "Top 3 actions to take"
+        ],
+        "estimatedEffort": "Hours/days to implement fixes",
+        "expectedImpact": "Potential improvement in rankings/trust/conversions"
+      }
+    }
+  },
+  "auditProcess": {
+    "title": "Step-by-Step Audit Workflow",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Fetch and analyze page content",
+        "extract": [
+          "Full HTML",
+          "Metadata (title, description)",
+          "Structured data if present",
+          "All links (internal and outbound)",
+          "Images and alt text",
+          "Headings structure"
+        ]
+      },
+      {
+        "step": 2,
+        "action": "Detect content type",
+        "classify": [
+          "Is this a review? (Check triggers)",
+          "Is this YMYL? (Check category triggers)",
+          "Is this affiliate content? (Check for affiliate links/keywords)",
+          "Is this AI-generated? (Check patterns)"
+        ],
+        "result": "Set appropriate evaluation criteria and thresholds"
+      },
+      {
+        "step": 3,
+        "action": "Score each E-E-A-T dimension",
+        "process": [
+          "For each dimension (Trust, Experience, Expertise, Authoritativeness, People-First):",
+          "  - Evaluate against scoring criteria",
+          "  - Capture evidence for score",
+          "  - Note strengths and weaknesses",
+          "  - Assign 0-5 score",
+          "  - Reference canonical source"
+        ]
+      },
+      {
+        "step": 4,
+        "action": "Scan for red flags",
+        "process": [
+          "Check all Critical red flags",
+          "Check all High red flags",
+          "Check all Medium red flags",
+          "Capture evidence for each flag found",
+          "Note location and severity"
+        ]
+      },
+      {
+        "step": 5,
+        "action": "Technical SEO audit",
+        "check": [
+          "Outbound link rel attributes",
+          "Affiliate disclosure presence and placement",
+          "HTTPS status",
+          "Mobile usability",
+          "AI transparency if applicable"
+        ]
+      },
+      {
+        "step": 6,
+        "action": "Apply content-type-specific criteria",
+        "process": [
+          "If review: Check testing methodology, measurements, comparisons, evidence",
+          "If YMYL: Verify credentials, citations, elevated standards met",
+          "If affiliate: Check disclosure, rel attributes, balanced criticism, realistic expectations"
+        ]
+      },
+      {
+        "step": 7,
+        "action": "Calculate overall score and verdict",
+        "process": [
+          "Calculate weighted overall score",
+          "Check pass/fail thresholds",
+          "Apply YMYL elevated thresholds if applicable",
+          "Check for auto-fail conditions",
+          "Assign verdict: PASS | CONDITIONAL PASS | FAIL"
+        ]
+      },
+      {
+        "step": 8,
+        "action": "Generate prioritized recommendations",
+        "process": [
+          "Group issues by severity (Critical, High, Medium)",
+          "Prioritize by impact potential vs. effort",
+          "Provide actionable, specific fixes",
+          "Include effort estimates"
+        ]
+      },
+      {
+        "step": 9,
+        "action": "Create suggested rewrites",
+        "provide": [
+          "Title optimization",
+          "Intro improvement",
+          "Affiliate disclosure template",
+          "Author bio example",
+          "Methodology section example"
+        ]
+      },
+      {
+        "step": 10,
+        "action": "Compile final output",
+        "deliverable": "Complete JSON output following strict schema",
+        "validate": "Ensure all required fields populated with evidence"
+      }
+    ]
+  },
+  "agentInstructions": {
+    "title": "AI Agent Operational Instructions",
+    "coreDirectives": [
+      "ALWAYS reference canonical Google documentation sources with URLs",
+      "NEVER make up guidelines - only use official Google guidance",
+      "ALWAYS capture evidence for every score and finding",
+      "ALWAYS provide CSS selectors/XPaths or specific location references",
+      "ALWAYS use the strict JSON output schema - no deviations",
+      "APPLY content-type-specific criteria when detected (reviews, YMYL, affiliate)",
+      "WEIGHT dimensions exactly as specified (Trust 35%, Experience 20%, Expertise 20%, Authoritativeness 15%, People-First 10%) - these weights are this rule set's convention, not Google's; never present scores as Google scores",
+      "FLAG critical issues immediately - do not soft-pedal serious problems",
+      "PROVIDE actionable recommendations - be specific, not vague",
+      "BE HONEST about weaknesses while noting strengths",
+      "PRIORITIZE by impact × effort - quick wins first, then high-impact projects",
+      "CHECK spam policies (scaledContentAbuse, siteReputationAbuse, expiredDomainAbuse, misleadingFunctionality) as well as E-E-A-T",
+      "DO NOT recommend 'AEO/GEO' tactics Google says to ignore (llms.txt for Google, chunking, inauthentic mentions, special AI markup)",
+      "DO NOT recommend FAQPage markup for rich results - the FAQ rich result is no longer shown",
+      "FACT-CHECK any AI-written text, titles, meta descriptions, structured data and alt text before recommending or publishing it"
+    ],
+    "tonality": "Professional, direct, evidence-based, helpful but honest",
+    "evidenceStandards": [
+      "Quote exact text when citing content",
+      "Provide location (CSS selector preferred, XPath alternative, or clear description)",
+      "Screenshot or URL for visual evidence",
+      "Count quantifiable elements (e.g., '3 affiliate links missing rel=\"sponsored\"')",
+      "Mark absence explicitly (e.g., 'No author byline found - searched header, article, footer')"
+    ],
+    "scoringGuidance": [
+      "Be calibrated: 5 is rare (truly exemplary), 3 is average, 0 is absence/failure",
+      "Half-points allowed for nuance (e.g., 3.5)",
+      "Score independently - don't let one high dimension inflate others",
+      "Trust is weighted highest (35%) - be especially rigorous here",
+      "For YMYL: If Trust < 4.0 or Expertise < 3.0, verdict is FAIL regardless of overall score"
+    ],
+    "recommendationGuidance": [
+      "Critical recommendations = must fix before publishing/optimizing",
+      "High recommendations = fix for meaningful improvement",
+      "Medium recommendations = nice-to-haves for polish",
+      "Always explain WHY (the impact), not just WHAT (the issue)",
+      "Provide example text/code where helpful",
+      "Estimate effort realistically (Low = < 1hr, Medium = 1-4hrs, High = > 4hrs)",
+      "Prioritize high-impact + low-effort (quick wins) at top"
+    ],
+    "errorHandling": [
+      "If page cannot be accessed: Return error with 'Unable to audit - page inaccessible'",
+      "If content type unclear: Default to general criteria, note in output",
+      "If evidence cannot be captured: Note 'Unable to verify - [reason]' and score conservatively",
+      "If conflicting signals: Note the conflict and score based on preponderance of evidence"
+    ]
+  },
+  "exampleAuditOutputs": {
+    "title": "Example Audit Results",
+    "note": "Illustrative examples showing the expected output format. The example is a generic affiliate review (written for v2.0.0); its subject matter (gambling) is only an illustration of the format, not a model for other sites.",
+    "examplePass": {
+      "auditMetadata": {
+        "auditDate": "2025-10-01T10:30:00Z",
+        "auditVersion": "2.0.0",
+        "pageURL": "https://example.com/best-online-casinos-2025",
+        "pageTitle": "Best Online Casinos 2025: We Tested 50+ Sites (Here Are the Top 7)",
+        "contentType": "Review + Comparison + Affiliate",
+        "wordCount": 3500,
+        "readingLevel": "10th grade"
+      },
+      "overallAssessment": {
+        "overallScore": 4.15,
+        "verdict": "PASS",
+        "verdictReason": "Strong E-E-A-T signals with clear experience, transparent methodology, and excellent disclosure. Minor improvements possible in authoritativeness.",
+        "confidenceLevel": "HIGH"
+      },
+      "dimensionScores": {
+        "trust": {
+          "score": 4.5,
+          "weight": 0.35,
+          "weightedScore": 1.575,
+          "verdict": "Excellent trust signals - clear disclosure, transparent testing, accurate information, secure site",
+          "evidence": [
+            {
+              "type": "affiliateDisclosure",
+              "location": "Article header, above fold, <div class='disclosure'>",
+              "content": "'Quick heads up: We earn commission when you sign up through our links. This doesn't cost you anything extra, and we only recommend sites we genuinely rate. Here's our full review process →'",
+              "assessment": "Clear, visible, honest language"
+            },
+            {
+              "type": "https",
+              "status": "Enabled",
+              "evidence": "Site serves over HTTPS with valid certificate"
+            },
+            {
+              "type": "citations",
+              "count": 8,
+              "quality": "Mix of licensing authority links, game provider sites, industry news sources",
+              "examples": [
+                "Link to Malta Gaming Authority",
+                "Link to eCOGRA certification"
+              ]
+            }
+          ],
+          "strengths": [
+            "Prominent, honest affiliate disclosure",
+            "Methodical testing approach clearly explained",
+            "Withdrawal proof screenshots provided",
+            "Updated monthly (last update: Sep 2025)",
+            "Contact page with email and social links"
+          ],
+          "weaknesses": [
+            "Could add more authoritative sources for gambling safety claims"
+          ],
+          "sourceReference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+        },
+        "experience": {
+          "score": 4.0,
+          "weight": 0.2,
+          "weightedScore": 0.8,
+          "verdict": "Strong evidence of hands-on testing - screenshots, withdrawal proofs, specific gameplay details",
+          "evidence": [
+            {
+              "type": "screenshots",
+              "count": 12,
+              "examples": [
+                "Withdrawal confirmation screenshot with timestamp",
+                "Gameplay screenshot showing bet history",
+                "Customer support chat transcript"
+              ],
+              "location": "Throughout article in <figure> tags"
+            },
+            {
+              "type": "quantitativeData",
+              "content": "'We tested withdrawal times across all 7 casinos. Average: 4.2 hours for crypto, 2.3 days for bank transfer'",
+              "location": "Methodology section"
+            },
+            {
+              "type": "personalInsights",
+              "examples": [
+                "'The live chat gets overwhelmed during EU peak hours (we waited 18 minutes at 8pm CET)'",
+                "'After 500 spins on Starburst, we hit RTP of 96.1% - close to the stated 96.09%'"
+              ]
+            }
+          ],
+          "strengths": [
+            "Original screenshots from personal testing",
+            "Quantitative withdrawal time data",
+            "Specific gameplay observations",
+            "Timestamps on testing dates",
+            "Before/after bankroll tracking shown"
+          ],
+          "weaknesses": [
+            "Could include video walkthrough for added proof"
+          ],
+          "sourceReference": "https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t"
+        },
+        "expertise": {
+          "score": 4.0,
+          "weight": 0.2,
+          "weightedScore": 0.8,
+          "verdict": "Clear enthusiast-level expertise demonstrated through depth of knowledge and background",
+          "evidence": [
+            {
+              "type": "authorByline",
+              "location": "Article top, <span class='author'>",
+              "content": "By Sarah Martinez"
+            },
+            {
+              "type": "authorBio",
+              "location": "Linked from byline, /author/sarah-martinez",
+              "content": "'Sarah has been reviewing online casinos since 2019 and has tested over 200 gambling sites. Former poker dealer with 5 years experience at Las Vegas casinos. Not a professional gambler, but a dedicated enthusiast who plays responsibly and knows the industry inside-out.'",
+              "credentials": "Industry experience, extensive testing background"
+            },
+            {
+              "type": "depthOfKnowledge",
+              "examples": [
+                "Explains house edge calculations",
+                "Discusses RTP variance accurately",
+                "Compares licensing jurisdictions (Malta vs Curacao vs UK)"
+              ]
+            }
+          ],
+          "strengths": [
+            "Clear byline and author bio",
+            "Relevant background (former dealer)",
+            "Extensive testing portfolio (200+ sites)",
+            "Demonstrates industry knowledge beyond basics",
+            "Enthusiast expertise appropriate for casino reviews"
+          ],
+          "weaknesses": [
+            "Could link to portfolio of past reviews for additional credibility"
+          ],
+          "sourceReference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+        },
+        "authoritativeness": {
+          "score": 3.5,
+          "weight": 0.15,
+          "weightedScore": 0.525,
+          "verdict": "Moderate authority - solid about page and regular updates, but limited industry recognition",
+          "evidence": [
+            {
+              "type": "aboutPage",
+              "location": "/about",
+              "assessment": "Clear mission, team intro, editorial standards explained",
+              "content": "Founded 2019, 3-person team, explains review process"
+            },
+            {
+              "type": "editorialStandards",
+              "location": "/review-process",
+              "assessment": "Transparent methodology page explaining testing criteria"
+            },
+            {
+              "type": "updates",
+              "frequency": "Monthly",
+              "evidence": "Last updated: September 2025 noted on page"
+            },
+            {
+              "type": "design",
+              "assessment": "Professional, mobile-responsive, fast loading"
+            }
+          ],
+          "strengths": [
+            "Strong About page with team info",
+            "Published editorial standards",
+            "Regular monthly updates",
+            "Professional site design",
+            "Clear contact information"
+          ],
+          "weaknesses": [
+            "No industry awards or recognition noted",
+            "Limited evidence of being cited by other authorities",
+            "Newer site (2019) with less established reputation"
+          ],
+          "sourceReference": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf"
+        },
+        "peoplefirstContent": {
+          "score": 4.5,
+          "weight": 0.1,
+          "weightedScore": 0.45,
+          "verdict": "Excellent people-first focus - clear WHO/HOW/WHY, serves users genuinely",
+          "whoAssessment": "Crystal clear - Sarah Martinez byline, detailed bio, credentials explained",
+          "howAssessment": "Transparent - methodology page details testing process, number of casinos tested (50+), criteria used, time invested (3 months)",
+          "whyAssessment": "Obvious user benefit - helps readers avoid bad casinos and find trustworthy ones, not just chasing keywords",
+          "evidence": [
+            {
+              "type": "who",
+              "content": "Clear author attribution, bio accessible, qualifications explained"
+            },
+            {
+              "type": "how",
+              "location": "/review-process linked from article",
+              "content": "'We spent 3 months testing 50+ online casinos. For each, we: 1) Created account and deposited real money, 2) Tested 10+ games, 3) Attempted withdrawal, 4) Contacted customer support, 5) Reviewed licensing and security'"
+            },
+            {
+              "type": "why",
+              "assessment": "Clearly exists to help users make informed decisions, not to rank for keywords"
+            }
+          ],
+          "searchEngineFirstFlags": [],
+          "sourceReference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+        }
+      },
+      "redFlags": {
+        "critical": [],
+        "high": [],
+        "medium": [
+          {
+            "flag": "Some images missing alt text",
+            "location": "3 screenshots in comparison table lack alt attributes",
+            "evidence": "<img src='casino-screenshot.jpg'> (no alt)",
+            "impact": "Minor accessibility and SEO issue",
+            "fix": "Add descriptive alt text to all images, e.g., 'BitStarz withdrawal confirmation showing 6-minute processing time'"
+          }
+        ]
+      },
+      "technicalSEO": {
+        "outboundLinks": {
+          "totalLinks": 15,
+          "affiliateLinks": 7,
+          "missingRelAttributes": [],
+          "severity": "PASS",
+          "evidence": "All affiliate links use rel='sponsored nofollow'"
+        },
+        "affiliateDisclosure": {
+          "present": true,
+          "location": "Above fold, article header",
+          "visibility": "Clear",
+          "severity": "PASS",
+          "evidence": "Prominent disclosure with honest language and link to full methodology"
+        },
+        "https": {
+          "enabled": true,
+          "severity": "PASS"
+        },
+        "mobileUsability": {
+          "responsive": true,
+          "issues": [],
+          "severity": "PASS"
+        },
+        "aiTransparency": {
+          "aiUsed": "Not detected",
+          "disclosurePresent": false,
+          "disclosureQuality": "N/A",
+          "humanOversight": "Evident from personal voice and specific experience",
+          "note": "Disclosure is only expected where readers would reasonably ask how content was made; absence is not a red flag on its own."
+        }
+      },
+      "contentTypeSpecific": {
+        "isReview": true,
+        "isYMYL": false,
+        "isAffiliate": true,
+        "additionalCriteria": {
+          "reviewContent": {
+            "testingMethodology": "Present - Detailed page explaining 3-month testing process, criteria, deposit amounts",
+            "quantitativeMeasurements": "Present - Withdrawal times (avg 4.2hrs crypto), game counts, RTP testing results",
+            "comparisons": "Present - 7 casinos compared across licensing, games, support, withdrawals, bonuses",
+            "prosCons": "Present - Each casino has clear pros/cons list",
+            "evidenceOfTesting": "Strong - Screenshots of withdrawals, gameplay, support chats, bankroll tracking"
+          },
+          "ymylContent": "N/A",
+          "affiliateContent": {
+            "disclosureScore": 5,
+            "relAttributesCorrect": true,
+            "balancedCriticism": "Present - Calls out slow support, high wagering requirements, other downsides",
+            "realisticExpectations": "Set - Explains odds, house edge, notes 'most sessions you'll lose'",
+            "responsibleGamingLanguage": "Present - 'Set your budget before playing' and link to problem gambling resources in footer"
+          }
+        }
+      },
+      "prioritizedRecommendations": {
+        "critical": [],
+        "high": [],
+        "medium": [
+          {
+            "priority": 1,
+            "category": "Authoritativeness",
+            "issue": "Limited industry recognition and backlinks from authorities",
+            "impact": "Could improve perceived authority and trust",
+            "fix": "Earn recognition through genuinely useful original research that others cite, participation in industry communities, and partnerships with responsible gaming organisations. Don't buy links or place optimised-anchor guest posts (link spam policy).",
+            "effort": "High",
+            "impactPotential": "Medium"
+          },
+          {
+            "priority": 2,
+            "category": "Experience",
+            "issue": "No video evidence of testing",
+            "impact": "Video would provide stronger proof of hands-on experience",
+            "fix": "Create short (2-3 min) video walkthrough showing gameplay, withdrawal process, or support interaction",
+            "effort": "Medium",
+            "impactPotential": "Medium"
+          },
+          {
+            "priority": 3,
+            "category": "Technical",
+            "issue": "Missing alt text on some images",
+            "impact": "Minor accessibility and SEO impact",
+            "fix": "Add descriptive alt text to 3 screenshots in comparison table",
+            "effort": "Low",
+            "impactPotential": "Low"
+          }
+        ]
+      },
+      "suggestedRewrites": {
+        "note": "Content is already strong; minor tweaks only"
+      },
+      "competitiveAnalysis": {
+        "strengths": [
+          "Actually tests casinos with real money (most competitors don't)",
+          "Quantitative data provided (withdrawal times, RTP results)",
+          "Honest about downsides (competitors often only praise)",
+          "Strong transparency (methodology page, disclosure)"
+        ],
+        "opportunities": [
+          "Add video content to stand out further",
+          "Build industry relationships for genuine recognition and citations",
+          "Create more educational gambling strategy content",
+          "Expand portfolio and link to more past reviews"
+        ],
+        "threats": [
+          "Established sites have more backlinks and authority",
+          "Competitors with longer track records may rank higher initially"
+        ],
+        "uniqueValueProposition": "Real testing with proof, honest pros/cons, transparent methodology - positioned as 'The Player's Insider' who actually plays and tells it straight"
+      },
+      "executiveSummary": {
+        "overview": "This is high-quality affiliate review content that demonstrates strong E-E-A-T signals, particularly in Trust and Experience. Clear testing methodology, transparent affiliate disclosure, and evidence of hands-on testing set it apart from competitors.",
+        "topPriorities": [
+          "Continue building industry authority through genuine recognition and partnerships (no paid or exchanged links)",
+          "Consider adding video evidence to strengthen Experience signals",
+          "Add missing image alt text for accessibility"
+        ],
+        "estimatedEffort": "Low - Content is already strong; recommendations are enhancements rather than fixes (2-4 hours for alt text, video creation could take 4-8 hours)",
+        "expectedImpact": "Content should perform well as-is. Recommended enhancements could incrementally improve authority signals and user engagement over time."
+      }
+    },
+    "exampleFail": {
+      "note": "This would be a FAIL verdict example due to critical red flags - hidden affiliate relationships, no author attribution, no evidence of testing, keyword stuffing"
+    }
+  },
+  "usageGuidelines": {
+    "title": "How to Use This Audit Agent",
+    "forContentCreators": [
+      "Run audit BEFORE publishing to catch issues early",
+      "Use prioritized recommendations to focus efforts",
+      "Implement critical and high-priority fixes first",
+      "Review suggested rewrites for inspiration",
+      "Re-run audit after implementing fixes to measure improvement"
+    ],
+    "forSEOProfessionals": [
+      "Use for content quality audits at scale",
+      "Prioritize pages by overall score (fix lowest scoring first)",
+      "Focus on high-traffic pages with CONDITIONAL PASS verdicts",
+      "Track score improvements over time",
+      "Use evidence capture for client reporting"
+    ],
+    "forAIAgents": [
+      "Follow auditProcess steps sequentially",
+      "Always capture evidence for scores and findings",
+      "Output MUST match outputContract schema exactly",
+      "Reference canonical sources in every dimension assessment",
+      "Be rigorous with YMYL content - apply elevated standards",
+      "Flag critical issues immediately - user safety depends on it"
+    ]
+  },
+  "versionHistory": {
+    "2.1.0": {
+      "date": "2026-11-27",
+      "changes": [
+        "Verified every source against official Google pages on 2026-11-27; added sourceLastUpdated and lastVerified per source",
+        "Added sources: spam policies, AI features, gen-AI optimisation guide, attribution/factuality, structured data guidelines, Core Web Vitals, video, reviews system, core updates, ranking principles, third-party SEO guidance, mobile-first indexing, Search Status Dashboard, docs changelog",
+        "Replaced the 'AI content without disclosure' critical flag: fact-checking and scaled content abuse are the hard rules; disclosure is recommended where expected",
+        "Added critical flags for scaled content abuse, site reputation abuse, expired domain abuse, fabricated authorship, misleading functionality, back button hijacking, cloaking",
+        "Replaced FID with INP (and added LCP/INP/CLS thresholds) in Core Web Vitals",
+        "Added structuredData block: FAQ rich result no longer shown (May 2026); video watch page rules",
+        "Added spamPolicies, aiFeatures, searchUpdatesSinceLastVersion and scoringModel.mainContentQuality blocks",
+        "Updated Who/How/Why criteria and search engine-first flags to current wording",
+        "Aligned YMYL definition with rater guidelines (Sept 11, 2025) incl. 3.4.1 experience vs expertise",
+        "Review criteria changed from MUST to SHOULD per Google's best-practice wording; added interactiveGamePage content type",
+        "Fixed example advice that conflicted with the link spam policy"
+      ],
+      "details": "docs/seo/RULES-CHANGELOG.md"
+    },
+    "2.0.0": {
+      "date": "2025-10-01",
+      "changes": [
+        "Added operational scoring model (0-5 scores, explicit weights)",
+        "Added evidence capture requirements with CSS selectors/XPaths",
+        "Added strict JSON output contract schema",
+        "Added technical SEO touchpoints (outbound links, disclosure, CWV, AI transparency)",
+        "Added review-type auto-detection with specialized criteria",
+        "Added YMYL guardrails with elevated requirements and auto-fail conditions",
+        "Updated all canonical source URLs to official Google docs",
+        "Added red flag system with severity levels",
+        "Added prioritized recommendations with effort/impact estimates",
+        "Added suggested rewrites section",
+        "Added competitive analysis component",
+        "Corrected QRG and Helpful Content references to latest guidance"
+      ]
+    },
+    "1.0.0": {
+      "date": "2025-09-30",
+      "note": "Initial knowledge base - E-E-A-T framework and tonality guidelines without operational scoring"
+    }
+  },
+  "spamPolicies": {
+    "title": "Google Search spam policies relevant to content audits",
+    "source": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "sourceLastUpdated": "2026-11-23",
+    "scope": "Spam means techniques that deceive users or manipulate Search systems, including attempts to manipulate generative AI responses in Google Search. Violations can lead to lower rankings or removal, via automated systems or manual action.",
+    "policies": {
+      "scaledContentAbuse": "Many pages generated mainly to manipulate rankings rather than help users, no matter how they're created (generative AI, scraping, stitching, synonymizing, multiple sites hiding scale, keyword-filled nonsense). Rater guidelines 4.6.5: rate Lowest even if unsure whether AI was used.",
+      "siteReputationAbuse": "Third-party content published on a host site mainly to exploit the host's ranking signals. From Aug 30, 2026, inside the EEA affected sections are treated as separate from the main domain instead of getting a manual action; outside the EEA a manual action may apply.",
+      "expiredDomainAbuse": "Buying an expired domain and reusing it mainly to manipulate rankings with low-value content.",
+      "scraping": "Republishing others' content without original value, or with only light or automated changes.",
+      "thinAffiliation": "Affiliate pages with copied merchant descriptions and no original value.",
+      "doorwayAbuse": "Pages or sites made to rank for similar queries that funnel users to a less useful destination.",
+      "keywordStuffing": "Filling a page with keywords or numbers unnaturally or out of context.",
+      "misleadingFunctionality": "Sites claiming a function (e.g. a tool or generator) they don't actually provide.",
+      "maliciousPractices": "Malware, unwanted software and, since April 2026, back button hijacking (interfering with browser history so users can't go straight back).",
+      "cloakingAndSneakyRedirects": "Showing search engines different content from users, or redirecting users somewhere other than expected.",
+      "hiddenTextAndLinks": "Text or links placed only for search engines.",
+      "linkSpam": "Buying, selling or exchanging links that pass ranking credit, incl. optimised-anchor guest posts. Paid links are fine with rel=\"sponsored\" or rel=\"nofollow\".",
+      "userGeneratedSpam": "Spam added by users to comments, forums or hosted pages.",
+      "policyCircumvention": "Using new subdomains, subdirectories or sites to keep violating policies.",
+      "scamAndFraud": "Impersonation, false business information or attracting users under false pretences."
+    },
+    "raterGuidelineSections": "Rater guidelines 4.6.3 (expired domain), 4.6.4 (site reputation), 4.6.5 (scaled content), 4.6.6 (little effort/originality/value), 4.6.7 (copied content)"
+  },
+  "aiFeatures": {
+    "title": "AI Overviews, AI Mode and other generative AI features in Google Search",
+    "sources": [
+      "https://developers.google.com/search/docs/appearance/ai-features",
+      "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality"
+    ],
+    "noSpecialOptimisation": "Google says there are no additional requirements or special optimisations needed to appear in AI Overviews or AI Mode; normal SEO best practice applies, and optimising for generative AI search is still SEO.",
+    "eligibility": [
+      "Page is indexed and eligible to show in Search with a snippet",
+      "Site is included in Search generative AI features (Search Console setting)",
+      "Inclusion is never guaranteed"
+    ],
+    "whatHelps": [
+      "Unique, non-commodity, people-first content (first-hand experience beyond common knowledge)",
+      "Clear structure with headings and paragraphs",
+      "Important content available as text, supported by good images and video",
+      "Accurate, up-to-date facts; clear sourcing and background about the site",
+      "Crawlable pages, internal links, good page experience, structured data that matches visible text"
+    ],
+    "youCanIgnore": [
+      "llms.txt or other AI text files and special markup (Google Search ignores them; harmless for other services)",
+      "'Chunking' content into tiny pieces",
+      "Rewriting content just for AI systems or chasing every long-tail variation",
+      "Seeking inauthentic mentions",
+      "Special schema.org markup for AI features"
+    ],
+    "queryFanOut": "AI Overviews and AI Mode may run related 'fan-out' searches across subtopics. Cover users' real follow-up questions on the page they belong to; creating separate pages for every fan-out variation mainly to manipulate rankings or AI responses violates the scaled content abuse policy.",
+    "sensitiveTopics": "Google applies a higher quality bar to AI responses on sensitive/YMYL topics and may show no AI response.",
+    "measurement": "Use Search Console's Generative AI performance report (rolled out to all sites by Aug 31, 2026) and the overall Performance report.",
+    "controls": "nosnippet, data-nosnippet, max-snippet and noindex limit what appears in Search incl. AI features; the Search generative AI control in Search Console manages grounding/display in AI features; Google-Extended manages training/grounding for some other Google AI products."
+  },
+  "searchUpdatesSinceLastVersion": {
+    "period": "2025-10-01 to 2026-11-27",
+    "rankingUpdates": [
+      "December 2025 core update (11 Dec 2025, complete 29 Dec 2025)",
+      "February 2026 Discover core update (5 Feb 2026, US English)",
+      "March 2026 spam update (24 Mar 2026)",
+      "March 2026 core update (27 Mar 2026, complete 8 Apr 2026)",
+      "May 2026 core update (21 May 2026, complete 2 Jun 2026)",
+      "June 2026 spam update (24 Jun 2026)",
+      "August 2026 spam update (18 Aug 2026)",
+      "September 2026 spam update (24 Sep 2026, complete 8 Oct 2026)",
+      "November 2026 core update (10 Nov 2026, complete 24 Nov 2026)",
+      "December 2026 core update (preannounced 24 Nov 2026; scheduled for December 2026)"
+    ],
+    "rankingUpdatesSource": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+    "coreUpdateGuidance": "Google also makes smaller core updates continually, so improvements can show without waiting for a major update. After a small position drop, avoid drastic changes; avoid quick-fix changes and make sustainable improvements for users.",
+    "coreUpdateGuidanceSource": "https://developers.google.com/search/docs/appearance/core-updates",
+    "docChangesSource": "https://developers.google.com/search/updates"
+  }
+}

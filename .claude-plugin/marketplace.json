@@ -1,0 +1,16 @@
+{
+  "name": "seo-caddy",
+  "owner": {
+    "name": "SEO Caddy",
+    "url": "https://seocaddy.com"
+  },
+  "description": "E-E-A-T, query fan-out and top-3 SERP checks for Claude.",
+  "plugins": [
+    {
+      "name": "seo-caddy",
+      "source": "./plugins/seo-caddy",
+      "description": "Audit any page the way Google's own guidance does: E-E-A-T and Search Essentials scoring, AI Mode query fan-out coverage, and a match score against the top 3 results.",
+      "category": "SEO"
+    }
+  ]
+}
