@@ -50,6 +50,14 @@ Without them, the skills fall back to web search and tell you which parts are es
 
 The rule set has a `lastReviewed` date. When it is more than 90 days old, `eeat-check` checks Google's documentation changelog, the Search Status Dashboard and the Search Central blog before scoring, and lists anything that changed in its report. The bundled file is updated in this repo; issues and PRs with a Google source are welcome.
 
+## Privacy
+
+SEO Caddy collects nothing. The skills run inside your own Claude session and keep no data. They fetch the public web pages you ask them to audit, and use Search Console or SEO data tools only if you have connected them yourself. Nothing is sent to SEO Caddy or to anyone else.
+
+## Support
+
+Questions and bug reports: [open an issue](https://github.com/L1QU2D/seo-caddy-skills/issues).
+
 ## License
 
 MIT
