@@ -1,0 +1,28 @@
+# Sources
+
+Every rule in `plugins/seo-caddy/skills/eeat-check/references/google-quality-rules.json` names its Google source by page title. These are the pages behind those titles.
+
+- [Google Search Central blog (Dec 2022): Our latest update to the quality rater guidelines (E-E-A-T)](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t)
+- [Google Search Central blog (Feb 2023): Google Search's guidance about AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)
+- [Google Search Central: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- [Google Search Central: Attribution and factuality in Search generative AI features](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality)
+- [Google Search Central: Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
+- [Google Search Central: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google Search Central: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/third-party-seo)
+- [Google Search Central: General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [Google Search Central: Google Search's core updates](https://developers.google.com/search/docs/appearance/core-updates)
+- [Google Search Central: Latest documentation updates](https://developers.google.com/search/updates)
+- [Google Search Central: Mobile-first indexing best practices](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- [Google Search Central: Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google Search Central: Principles for ranking results](https://developers.google.com/search/docs/ranking/principles-for-ranking-results)
+- [Google Search Central: Qualify your outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
+- [Google Search Central: Reviews system](https://developers.google.com/search/docs/appearance/reviews-system)
+- [Google Search Central: Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Google Search Central: Understanding page experience](https://developers.google.com/search/docs/appearance/page-experience)
+- [Google Search Central: Using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+- [Google Search Central: Video SEO best practices](https://developers.google.com/search/docs/appearance/video)
+- [Google Search Central: Video structured data](https://developers.google.com/search/docs/appearance/structured-data/video)
+- [Google Search Central: Write high quality reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)
+- [Google Search Quality Rater Guidelines (PDF)](https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf)
+- [Google Search Status Dashboard: Ranking incident history](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)
+- [Google developer documentation style guide: Voice and tone](https://developers.google.com/style/tone)

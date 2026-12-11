@@ -9,8 +9,8 @@
     "changelog": "docs/seo/RULES-CHANGELOG.md",
     "weightingNote": "The 0-5 scores, dimension weights and pass/fail thresholds are this rule set's own audit convention, not Google's. Google says E-E-A-T itself isn't a specific ranking factor, that trust is the most important aspect, and that content doesn't have to show every aspect. Third-party tools have no access to Google's internal ranking data, so never present these scores as Google scores or ranking predictions.",
     "weightingNoteSources": [
-      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-      "https://developers.google.com/search/docs/fundamentals/third-party-seo"
+      "Google Search Central: Creating helpful, reliable, people-first content",
+      "Google Search Central: Do you need an SEO?"
     ]
   },
   "canonicalSources": {
@@ -18,7 +18,7 @@
     "primarySources": [
       {
         "name": "Creating helpful, reliable, people-first content",
-        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "url": "Google Search Central: Creating helpful, reliable, people-first content",
         "priority": "Critical",
         "covers": [
           "Self-assessment questions (content, quality, expertise)",
@@ -34,7 +34,7 @@
       },
       {
         "name": "Write high quality reviews",
-        "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+        "url": "Google Search Central: Write high quality reviews",
         "priority": "Critical",
         "covers": [
           "Reviews of products, services, destinations, games, movies and other topics",
@@ -49,7 +49,7 @@
       },
       {
         "name": "Search Quality Rater Guidelines (PDF)",
-        "url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+        "url": "Google Search Quality Rater Guidelines (PDF)",
         "priority": "Critical",
         "covers": [
           "Page Quality rating and Needs Met rating",
@@ -65,7 +65,7 @@
       },
       {
         "name": "Google developer documentation style guide - Voice and tone",
-        "url": "https://developers.google.com/style/tone",
+        "url": "Google developer documentation style guide: Voice and tone",
         "priority": "High",
         "covers": [
           "Conversational tone",
@@ -77,7 +77,7 @@
       },
       {
         "name": "Qualify Outbound Links",
-        "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+        "url": "Google Search Central: Qualify your outbound links",
         "priority": "High",
         "covers": [
           "rel=\"sponsored\" (preferred for paid/affiliate links)",
@@ -90,7 +90,7 @@
       },
       {
         "name": "Page Experience",
-        "url": "https://developers.google.com/search/docs/appearance/page-experience",
+        "url": "Google Search Central: Understanding page experience",
         "priority": "Medium",
         "covers": [
           "Page experience self-assessment",
@@ -103,7 +103,7 @@
       },
       {
         "name": "Google Search's guidance on using generative AI content on your website",
-        "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+        "url": "Google Search Central: Using generative AI content",
         "priority": "High",
         "covers": [
           "Scaled content abuse risk when generating many pages",
@@ -116,7 +116,7 @@
       },
       {
         "name": "Spam policies for Google web search",
-        "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+        "url": "Google Search Central: Spam policies for Google web search",
         "priority": "Critical",
         "covers": [
           "Scaled content abuse",
@@ -135,7 +135,7 @@
       },
       {
         "name": "AI features and your website",
-        "url": "https://developers.google.com/search/docs/appearance/ai-features",
+        "url": "Google Search Central: AI features and your website",
         "priority": "High",
         "covers": [
           "AI Overviews and AI Mode",
@@ -149,12 +149,12 @@
       },
       {
         "name": "Optimizing your website for generative AI features on Google Search",
-        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+        "url": "Google Search Central: Optimizing for generative AI features",
         "priority": "High",
         "covers": [
           "Non-commodity content",
           "Fan-out variation pages can be scaled content abuse",
-          "Mythbusting: llms.txt, chunking, rewriting for AI, inauthentic mentions, structured data",
+          "Mythbusting: 'LLMs text' files, chunking, rewriting for AI, inauthentic mentions, structured data",
           "Search generative AI features setting in Search Console",
           "Generative AI performance report"
         ],
@@ -163,7 +163,7 @@
       },
       {
         "name": "Attribution and factuality in Search generative AI features",
-        "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality",
+        "url": "Google Search Central: Attribution and factuality in Search generative AI features",
         "priority": "Medium",
         "covers": [
           "How supporting links are chosen",
@@ -175,7 +175,7 @@
       },
       {
         "name": "General structured data guidelines",
-        "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+        "url": "Google Search Central: General structured data guidelines",
         "priority": "High",
         "covers": [
           "Markup must match visible content",
@@ -188,7 +188,7 @@
       },
       {
         "name": "Search Central documentation updates (changelog)",
-        "url": "https://developers.google.com/search/updates",
+        "url": "Google Search Central: Latest documentation updates",
         "priority": "High",
         "covers": [
           "FAQ rich result deprecated (May 7, 2026) and docs removed (June 2026)",
@@ -199,7 +199,7 @@
       },
       {
         "name": "Understanding Core Web Vitals and Google search results",
-        "url": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+        "url": "Google Search Central: Core Web Vitals",
         "priority": "Medium",
         "covers": [
           "LCP within 2.5 s",
@@ -211,7 +211,7 @@
       },
       {
         "name": "Video SEO best practices",
-        "url": "https://developers.google.com/search/docs/appearance/video",
+        "url": "Google Search Central: Video SEO best practices",
         "priority": "Medium",
         "covers": [
           "Dedicated watch pages",
@@ -223,7 +223,7 @@
       },
       {
         "name": "Video (VideoObject, Clip, BroadcastEvent) structured data",
-        "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "url": "Google Search Central: Video structured data",
         "priority": "Medium",
         "covers": [
           "Required: name, thumbnailUrl, uploadDate",
@@ -235,7 +235,7 @@
       },
       {
         "name": "Google Search's reviews system and your website",
-        "url": "https://developers.google.com/search/docs/appearance/reviews-system",
+        "url": "Google Search Central: Reviews system",
         "priority": "Medium",
         "covers": [
           "Evaluates first-party standalone review content, not user reviews",
@@ -246,7 +246,7 @@
       },
       {
         "name": "Google Search's core updates and your website",
-        "url": "https://developers.google.com/search/docs/appearance/core-updates",
+        "url": "Google Search Central: Google Search's core updates",
         "priority": "Medium",
         "covers": [
           "Smaller core updates happen continually",
@@ -258,7 +258,7 @@
       },
       {
         "name": "Our principles for ranking results",
-        "url": "https://developers.google.com/search/docs/ranking/principles-for-ranking-results",
+        "url": "Google Search Central: Principles for ranking results",
         "priority": "Medium",
         "covers": [
           "Users come first",
@@ -270,7 +270,7 @@
       },
       {
         "name": "Guidance on using third-party SEO tools, services, and advice",
-        "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo",
+        "url": "Google Search Central: Do you need an SEO?",
         "priority": "Medium",
         "covers": [
           "Verify third-party (incl. AEO/GEO) advice against official guidance",
@@ -281,7 +281,7 @@
       },
       {
         "name": "Mobile site and mobile-first indexing best practices",
-        "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+        "url": "Google Search Central: Mobile-first indexing best practices",
         "priority": "Medium",
         "covers": [
           "Google indexes and ranks the mobile version",
@@ -292,7 +292,7 @@
       },
       {
         "name": "Google Search Status Dashboard - Ranking history",
-        "url": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+        "url": "Google Search Status Dashboard: Ranking incident history",
         "priority": "Medium",
         "covers": [
           "Dates of core and spam updates"
@@ -302,7 +302,7 @@
       },
       {
         "name": "Google Search's guidance about AI-generated content (blog + FAQ)",
-        "url": "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content",
+        "url": "Google Search Central blog (Feb 2023): Google Search's guidance about AI-generated content",
         "priority": "Medium",
         "covers": [
           "Bylines where readers would expect them",
@@ -515,8 +515,8 @@
       },
       "testTheFunctionality": "Raters are told to use the page's functionality, e.g. 'If the page is an online game, try to play the game yourself.' Check that the game or tool works as the text says.",
       "sources": [
-        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-        "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (section 3.2)"
+        "Google Search Central: Creating helpful, reliable, people-first content",
+        "Google Search Quality Rater Guidelines (PDF) (section 3.2)"
       ]
     }
   },
@@ -586,11 +586,11 @@
       "medium": "PASS WITH NOTES - Include in improvement recommendations"
     },
     "sources": [
-      "https://developers.google.com/search/docs/essentials/spam-policies",
-      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-      "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
-      "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
-      "https://developers.google.com/search/docs/appearance/core-web-vitals"
+      "Google Search Central: Spam policies for Google web search",
+      "Google Search Central: Creating helpful, reliable, people-first content",
+      "Google Search Central: Using generative AI content",
+      "Google Search Central: General structured data guidelines",
+      "Google Search Central: Core Web Vitals"
     ]
   },
   "contentTypeDetection": {
@@ -616,13 +616,13 @@
         "SHOULD discuss benefits and drawbacks from own research",
         "For 'best' claims, MUST give first-hand supporting evidence"
       ],
-      "source": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+      "source": "Google Search Central: Write high quality reviews",
       "notAReview": [
         "User reviews posted in a reviews section of a product or service page (the reviews system doesn't evaluate these)",
         "A page whose main content is the playable game itself, with rules and tips - treat as interactiveGamePage instead"
       ],
       "requirementsNote": "Google lists these as best practices to follow 'as many ... as you are able', and says to focus on quality and originality, not length.",
-      "reviewsSystemSource": "https://developers.google.com/search/docs/appearance/reviews-system"
+      "reviewsSystemSource": "Google Search Central: Reviews system"
     },
     "ymylContent": {
       "triggers": [
@@ -658,7 +658,7 @@
         "YMYL Government, Civics & Society (incl. election and voting information)",
         "YMYL Other"
       ],
-      "source": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (sections 2.3, 3.4.1)"
+      "source": "Google Search Quality Rater Guidelines (PDF) (sections 2.3, 3.4.1)"
     },
     "affiliateContent": {
       "triggers": [
@@ -676,7 +676,7 @@
         "MUST NOT make guaranteed outcome claims",
         "MUST include responsible gaming/use language where appropriate"
       ],
-      "source": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+      "source": "Google Search Central: Qualify your outbound links"
     },
     "aiGeneratedContent": {
       "triggers": [
@@ -693,7 +693,7 @@
         "CONSIDER adding context on how AI or automation was used where readers would reasonably expect it (recommended, not mandatory)",
         "Don't list AI as the author of content"
       ],
-      "source": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "source": "Google Search Central: Using generative AI content",
       "note": "AI use alone doesn't set the quality rating: the rater guidelines say generative AI can be used for high- and low-quality content. Judge effort, originality, value and accuracy."
     },
     "interactiveGamePage": {
@@ -710,9 +710,9 @@
         "Not a review and not YMYL by default; don't apply review or YMYL criteria unless the page really is one"
       ],
       "sources": [
-        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-        "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf (section 3.2)",
-        "https://developers.google.com/search/docs/essentials/spam-policies"
+        "Google Search Central: Creating helpful, reliable, people-first content",
+        "Google Search Quality Rater Guidelines (PDF) (section 3.2)",
+        "Google Search Central: Spam policies for Google web search"
       ]
     }
   },
@@ -738,7 +738,7 @@
         }
       },
       "combinedAttributes": "Can combine: rel=\"sponsored nofollow\"",
-      "source": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+      "source": "Google Search Central: Qualify your outbound links"
     },
     "affiliateDisclosure": {
       "requirement": "Clear, visible disclosure of affiliate relationships",
@@ -771,8 +771,8 @@
           "Cumulative Layout Shift (CLS) - visual stability; good: under 0.1"
         ],
         "auditGuidance": "Check for major issues but do not over-weight in the overall score. There is no single page experience signal.",
-        "source": "https://developers.google.com/search/docs/appearance/core-web-vitals",
-        "relatedSource": "https://developers.google.com/search/docs/appearance/page-experience"
+        "source": "Google Search Central: Core Web Vitals",
+        "relatedSource": "Google Search Central: Understanding page experience"
       },
       "mobileUsability": {
         "requirement": "Content must be mobile-friendly",
@@ -784,7 +784,7 @@
           "Fast loading on mobile"
         ],
         "severity": "HIGH - Google uses the mobile version of a page for indexing and ranking (mobile-first indexing)",
-        "source": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+        "source": "Google Search Central: Mobile-first indexing best practices"
       },
       "https": {
         "requirement": "Site must use HTTPS",
@@ -801,7 +801,7 @@
       "mainContentDistinguishable": {
         "requirement": "Visitors can easily tell the main content apart from other content; ads don't distract from or interfere with it",
         "severity": "MEDIUM",
-        "source": "https://developers.google.com/search/docs/appearance/page-experience"
+        "source": "Google Search Central: Understanding page experience"
       }
     },
     "aiAutomationTransparency": {
@@ -816,11 +816,11 @@
         "Minor AI editing of human-written content"
       ],
       "bestPractice": "Explain how AI was used and what human review was applied. Don't give AI an author byline.",
-      "source": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "source": "Google Search Central: Using generative AI content",
       "sources": [
-        "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
-        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-        "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content"
+        "Google Search Central: Using generative AI content",
+        "Google Search Central: Creating helpful, reliable, people-first content",
+        "Google Search Central blog (Feb 2023): Google Search's guidance about AI-generated content"
       ]
     },
     "structuredData": {
@@ -834,7 +834,7 @@
       "faqPage": {
         "status": "FAQ rich results are no longer shown in Google Search (deprecated from May 7, 2026; documentation removed June 2026). No site type is eligible any more.",
         "auditGuidance": "Don't recommend FAQPage markup to win a rich result. Judge on-page FAQs only as content for users: do they answer real questions accurately?",
-        "source": "https://developers.google.com/search/updates"
+        "source": "Google Search Central: Latest documentation updates"
       },
       "video": {
         "watchPages": "Video features need a dedicated watch page whose main purpose is one video. A page where the video supports other content (e.g. a game page with a trailer) is not a watch page, but can still show as a text result.",
@@ -845,12 +845,12 @@
         ],
         "videoObjectNotes": "creator (or author) and interactionStatistic are documented recommended properties (Sept 2026 update). Use a stable, unique thumbnail URL.",
         "sources": [
-          "https://developers.google.com/search/docs/appearance/video",
-          "https://developers.google.com/search/docs/appearance/structured-data/video"
+          "Google Search Central: Video SEO best practices",
+          "Google Search Central: Video structured data"
         ]
       },
-      "aiFeatures": "No special schema.org markup is needed for AI Overviews or AI Mode; structured data still helps rich result eligibility and must match visible text.",
-      "source": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      "aiFeatures": "No special Schema vocabulary markup is needed for AI Overviews or AI Mode; structured data still helps rich result eligibility and must match visible text.",
+      "source": "Google Search Central: General structured data guidelines"
     }
   },
   "evidenceCapture": {
@@ -1280,7 +1280,7 @@
       "BE HONEST about weaknesses while noting strengths",
       "PRIORITIZE by impact × effort - quick wins first, then high-impact projects",
       "CHECK spam policies (scaledContentAbuse, siteReputationAbuse, expiredDomainAbuse, misleadingFunctionality) as well as E-E-A-T",
-      "DO NOT recommend 'AEO/GEO' tactics Google says to ignore (llms.txt for Google, chunking, inauthentic mentions, special AI markup)",
+      "DO NOT recommend 'AEO/GEO' tactics Google says to ignore ('LLMs text' files for Google, chunking, inauthentic mentions, special AI markup)",
       "DO NOT recommend FAQPage markup for rich results - the FAQ rich result is no longer shown",
       "FACT-CHECK any AI-written text, titles, meta descriptions, structured data and alt text before recommending or publishing it"
     ],
@@ -1322,7 +1322,7 @@
       "auditMetadata": {
         "auditDate": "2025-10-01T10:30:00Z",
         "auditVersion": "2.0.0",
-        "pageURL": "https://example.com/best-online-casinos-2025",
+        "pageURL": "a hypothetical 'best online casinos 2025' page",
         "pageTitle": "Best Online Casinos 2025: We Tested 50+ Sites (Here Are the Top 7)",
         "contentType": "Review + Comparison + Affiliate",
         "wordCount": 3500,
@@ -1372,7 +1372,7 @@
           "weaknesses": [
             "Could add more authoritative sources for gambling safety claims"
           ],
-          "sourceReference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+          "sourceReference": "Google Search Central: Creating helpful, reliable, people-first content"
         },
         "experience": {
           "score": 4.0,
@@ -1413,7 +1413,7 @@
           "weaknesses": [
             "Could include video walkthrough for added proof"
           ],
-          "sourceReference": "https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t"
+          "sourceReference": "Google Search Central blog (Dec 2022): Our latest update to the quality rater guidelines (E-E-A-T)"
         },
         "expertise": {
           "score": 4.0,
@@ -1451,7 +1451,7 @@
           "weaknesses": [
             "Could link to portfolio of past reviews for additional credibility"
           ],
-          "sourceReference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+          "sourceReference": "Google Search Central: Creating helpful, reliable, people-first content"
         },
         "authoritativeness": {
           "score": 3.5,
@@ -1492,7 +1492,7 @@
             "Limited evidence of being cited by other authorities",
             "Newer site (2019) with less established reputation"
           ],
-          "sourceReference": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf"
+          "sourceReference": "Google Search Quality Rater Guidelines (PDF)"
         },
         "peoplefirstContent": {
           "score": 4.5,
@@ -1518,7 +1518,7 @@
             }
           ],
           "searchEngineFirstFlags": [],
-          "sourceReference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+          "sourceReference": "Google Search Central: Creating helpful, reliable, people-first content"
         }
       },
       "redFlags": {
@@ -1725,7 +1725,7 @@
   },
   "spamPolicies": {
     "title": "Google Search spam policies relevant to content audits",
-    "source": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "source": "Google Search Central: Spam policies for Google web search",
     "sourceLastUpdated": "2026-11-23",
     "scope": "Spam means techniques that deceive users or manipulate Search systems, including attempts to manipulate generative AI responses in Google Search. Violations can lead to lower rankings or removal, via automated systems or manual action.",
     "policies": {
@@ -1750,9 +1750,9 @@
   "aiFeatures": {
     "title": "AI Overviews, AI Mode and other generative AI features in Google Search",
     "sources": [
-      "https://developers.google.com/search/docs/appearance/ai-features",
-      "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
-      "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality"
+      "Google Search Central: AI features and your website",
+      "Google Search Central: Optimizing for generative AI features",
+      "Google Search Central: Attribution and factuality in Search generative AI features"
     ],
     "noSpecialOptimisation": "Google says there are no additional requirements or special optimisations needed to appear in AI Overviews or AI Mode; normal SEO best practice applies, and optimising for generative AI search is still SEO.",
     "eligibility": [
@@ -1768,11 +1768,11 @@
       "Crawlable pages, internal links, good page experience, structured data that matches visible text"
     ],
     "youCanIgnore": [
-      "llms.txt or other AI text files and special markup (Google Search ignores them; harmless for other services)",
+      "'LLMs text' files or other AI text files and special markup (Google Search ignores them; harmless for other services)",
       "'Chunking' content into tiny pieces",
       "Rewriting content just for AI systems or chasing every long-tail variation",
       "Seeking inauthentic mentions",
-      "Special schema.org markup for AI features"
+      "Special Schema vocabulary markup for AI features"
     ],
     "queryFanOut": "AI Overviews and AI Mode may run related 'fan-out' searches across subtopics. Cover users' real follow-up questions on the page they belong to; creating separate pages for every fan-out variation mainly to manipulate rankings or AI responses violates the scaled content abuse policy.",
     "sensitiveTopics": "Google applies a higher quality bar to AI responses on sensitive/YMYL topics and may show no AI response.",
@@ -1793,9 +1793,9 @@
       "November 2026 core update (10 Nov 2026, complete 24 Nov 2026)",
       "December 2026 core update (preannounced 24 Nov 2026; scheduled for December 2026)"
     ],
-    "rankingUpdatesSource": "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+    "rankingUpdatesSource": "Google Search Status Dashboard: Ranking incident history",
     "coreUpdateGuidance": "Google also makes smaller core updates continually, so improvements can show without waiting for a major update. After a small position drop, avoid drastic changes; avoid quick-fix changes and make sustainable improvements for users.",
-    "coreUpdateGuidanceSource": "https://developers.google.com/search/docs/appearance/core-updates",
-    "docChangesSource": "https://developers.google.com/search/updates"
+    "coreUpdateGuidanceSource": "Google Search Central: Google Search's core updates",
+    "docChangesSource": "Google Search Central: Latest documentation updates"
   }
 }

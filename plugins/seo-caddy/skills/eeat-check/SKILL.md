@@ -19,9 +19,9 @@ Read `lastReviewed` in the rules file.
 
 - If it is less than 90 days old, use the file as it is.
 - If it is older, or you have reason to think Google changed something, and you have web access, check what changed since that date before scoring:
-  - Documentation changelog: https://developers.google.com/search/updates (re-read every page named in an entry dated after `lastReviewed`)
-  - Ranking updates: https://status.search.google.com/
-  - Search Central blog: https://developers.google.com/search/blog
+  - Google Search Central's "Latest documentation updates" changelog (find it with a web search; re-read every page named in an entry dated after `lastReviewed`)
+  - The Google Search Status Dashboard, for ranking updates
+  - The Google Search Central blog
   - Whether a newer Search Quality Rater Guidelines PDF has been published
 - Apply anything that changed to this audit and list it in the report. Don't edit the bundled file. If the user keeps their own copy of the rules (for example `docs/seo/google-quality-rules.json` in their repo), offer to update that copy, set its `lastReviewed` to today and add a changelog line (date, change, source URL).
 
@@ -48,7 +48,7 @@ How this skill gets to 0–100: the rules file scores each dimension 0–5 again
 
 Ask for what's missing; the URL is the only requirement.
 
-- **The page.** Its live URL. Fetch the HTML (WebFetch, curl, or a browser if the page needs JavaScript to render its main text). If the user is working in the site's codebase, the built HTML for the page works too.
+- **The page.** Its live URL. Fetch the page's HTML with your web-fetching tool, or open it in a browser if the page needs JavaScript to render its main text. If the user is working in the site's codebase, the built HTML for the page works too.
 - **A source of truth, if one exists.** Whatever the page's claims can be checked against: the product's docs or spec, the tool's or game's code, the data behind a comparison, the author's credentials. Without one, check claims against reliable public sources and say which claims you couldn't verify.
 - **Site context.** The About page, author pages, contact and privacy pages, and the pages this page links to. Fetch them; authority and trust are judged at site level as well as page level.
 
@@ -68,17 +68,17 @@ Ask for what's missing; the URL is the only requirement.
 
 Check the page against all three parts of Google Search Essentials, using the current rules. Mark each item Pass / Fail / N/A with one line of evidence.
 
-- **Technical:** Googlebot isn't blocked (robots.txt, noindex, login wall); the page returns HTTP 200; it has indexable text; the canonical is correct.
+- **Technical:** Googlebot isn't blocked (robots rules, noindex, login wall); the page returns HTTP 200; it has indexable text; the canonical is correct.
 - **Spam policies:** no keyword stuffing, hidden text or links, doorway pages, scaled low-value content, sneaky redirects, cloaking, site reputation abuse or misleading functionality (`spamPolicies` in the rules file).
 - **Helpful content:** written for the people who land on it first, not around keywords.
 - **Title link:** unique, descriptive, and it matches a clear main heading.
 - **Images:** every meaningful image has descriptive alt text and a sensible file name.
-- **Links:** internal links are crawlable `<a href>` links with descriptive anchor text; outbound affiliate or sponsored links are qualified (`rel="sponsored"` / `nofollow`).
+- **Links:** internal links are crawlable HTML anchor links with descriptive anchor text; outbound affiliate or sponsored links are qualified (`rel="sponsored"` / `nofollow`).
 - **Video:** if the page has video, it's discoverable, with a thumbnail and title.
 - **Structured data:** valid for the page type, matches the visible content, no errors. Don't recommend markup Google no longer shows (FAQ rich results are gone for most sites; check the current docs).
 - **JavaScript:** the main text and links are in the rendered HTML Googlebot sees.
 - **Search appearance:** meta description, snippet controls and visual elements are set on purpose.
-- **AI features (AI Overviews / AI Mode):** the page is indexed and snippet-eligible (no `nosnippet` or restrictive `max-snippet`); the content is original rather than a rehash of common knowledge; it's organised with clear headings and supported by relevant images or video; no near-duplicate pages target small query variations. Don't recommend `llms.txt`, chunking content "for AI", or rewriting text specifically for AI systems: Google says it doesn't use or reward these (`aiFeatures` in the rules file).
+- **AI features (AI Overviews / AI Mode):** the page is indexed and snippet-eligible (no `nosnippet` or restrictive `max-snippet`); the content is original rather than a rehash of common knowledge; it's organised with clear headings and supported by relevant images or video; no near-duplicate pages target small query variations. Don't recommend 'LLMs text' files, chunking content "for AI", or rewriting text specifically for AI systems: Google says it doesn't use or reward these (`aiFeatures` in the rules file).
 - **Generative AI content:** if AI helped make the page, every factual claim was checked; titles, meta descriptions, structured data and alt text got the same review; the page adds real value and isn't one of many near-identical pages; AI-generated images carry AI metadata (IPTC `DigitalSourceType = TrainedAlgorithmicMedia`); and where automation materially shaped the content, the site says so (for example a short line on the About page on how pages are made).
 
 ## Output

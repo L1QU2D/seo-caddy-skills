@@ -12,7 +12,7 @@ All three score 0–100, higher is better, with the same bands: 80–100 Strong,
 
 For a full page tune-up, run them in this order: `serp-gap` → `query-fanout` → `eeat-check`.
 
-Every rule comes from Google Search Central or the Search Quality Rater Guidelines, not from SEO blogs. The E-E-A-T rule set ships with the plugin (`plugins/seo-caddy/skills/eeat-check/references/google-quality-rules.json`) with the Google source for each rule. `docs/RULES-CHANGELOG.md` records every change to it.
+Every rule comes from Google Search Central or the Search Quality Rater Guidelines, not from SEO blogs. The E-E-A-T rule set ships with the plugin (`plugins/seo-caddy/skills/eeat-check/references/google-quality-rules.json`) with the Google source for each rule. `docs/RULES-CHANGELOG.md` records every change to it. `docs/SOURCES.md` links each Google page the rules cite.
 
 ## Install
 

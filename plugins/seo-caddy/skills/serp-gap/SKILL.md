@@ -41,7 +41,7 @@ If the user keeps a keyword register for the site (for example `docs/seo/pages.j
 
 ## 3. Fetch and measure each page (the user's + 3)
 
-Fetch each page (WebFetch, or curl with an honest user agent). If a fetch fails or a site blocks bots, take the next result instead. Don't work around bot blocks.
+Fetch each page with your web-fetching tool, identifying honestly as a bot where the tool allows it. If a fetch fails or a site blocks bots, take the next result instead. Don't work around bot blocks.
 
 Record for each:
 
