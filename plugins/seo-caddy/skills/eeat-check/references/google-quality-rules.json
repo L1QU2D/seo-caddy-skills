@@ -18,7 +18,7 @@
     "primarySources": [
       {
         "name": "Creating helpful, reliable, people-first content",
-        "url": "Google Search Central: Creating helpful, reliable, people-first content",
+        "page": "Google Search Central: Creating helpful, reliable, people-first content",
         "priority": "Critical",
         "covers": [
           "Self-assessment questions (content, quality, expertise)",
@@ -34,7 +34,7 @@
       },
       {
         "name": "Write high quality reviews",
-        "url": "Google Search Central: Write high quality reviews",
+        "page": "Google Search Central: Write high quality reviews",
         "priority": "Critical",
         "covers": [
           "Reviews of products, services, destinations, games, movies and other topics",
@@ -49,7 +49,7 @@
       },
       {
         "name": "Search Quality Rater Guidelines (PDF)",
-        "url": "Google Search Quality Rater Guidelines (PDF)",
+        "page": "Google Search Quality Rater Guidelines (PDF)",
         "priority": "Critical",
         "covers": [
           "Page Quality rating and Needs Met rating",
@@ -65,7 +65,7 @@
       },
       {
         "name": "Google developer documentation style guide - Voice and tone",
-        "url": "Google developer documentation style guide: Voice and tone",
+        "page": "Google developer documentation style guide: Voice and tone",
         "priority": "High",
         "covers": [
           "Conversational tone",
@@ -77,7 +77,7 @@
       },
       {
         "name": "Qualify Outbound Links",
-        "url": "Google Search Central: Qualify your outbound links",
+        "page": "Google Search Central: Qualify your outbound links",
         "priority": "High",
         "covers": [
           "rel=\"sponsored\" (preferred for paid/affiliate links)",
@@ -90,7 +90,7 @@
       },
       {
         "name": "Page Experience",
-        "url": "Google Search Central: Understanding page experience",
+        "page": "Google Search Central: Understanding page experience",
         "priority": "Medium",
         "covers": [
           "Page experience self-assessment",
@@ -103,7 +103,7 @@
       },
       {
         "name": "Google Search's guidance on using generative AI content on your website",
-        "url": "Google Search Central: Using generative AI content",
+        "page": "Google Search Central: Using generative AI content",
         "priority": "High",
         "covers": [
           "Scaled content abuse risk when generating many pages",
@@ -116,7 +116,7 @@
       },
       {
         "name": "Spam policies for Google web search",
-        "url": "Google Search Central: Spam policies for Google web search",
+        "page": "Google Search Central: Spam policies for Google web search",
         "priority": "Critical",
         "covers": [
           "Scaled content abuse",
@@ -135,7 +135,7 @@
       },
       {
         "name": "AI features and your website",
-        "url": "Google Search Central: AI features and your website",
+        "page": "Google Search Central: AI features and your website",
         "priority": "High",
         "covers": [
           "AI Overviews and AI Mode",
@@ -149,7 +149,7 @@
       },
       {
         "name": "Optimizing your website for generative AI features on Google Search",
-        "url": "Google Search Central: Optimizing for generative AI features",
+        "page": "Google Search Central: Optimizing for generative AI features",
         "priority": "High",
         "covers": [
           "Non-commodity content",
@@ -163,7 +163,7 @@
       },
       {
         "name": "Attribution and factuality in Search generative AI features",
-        "url": "Google Search Central: Attribution and factuality in Search generative AI features",
+        "page": "Google Search Central: Attribution and factuality in Search generative AI features",
         "priority": "Medium",
         "covers": [
           "How supporting links are chosen",
@@ -175,7 +175,7 @@
       },
       {
         "name": "General structured data guidelines",
-        "url": "Google Search Central: General structured data guidelines",
+        "page": "Google Search Central: General structured data guidelines",
         "priority": "High",
         "covers": [
           "Markup must match visible content",
@@ -188,7 +188,7 @@
       },
       {
         "name": "Search Central documentation updates (changelog)",
-        "url": "Google Search Central: Latest documentation updates",
+        "page": "Google Search Central: Latest documentation updates",
         "priority": "High",
         "covers": [
           "FAQ rich result deprecated (May 7, 2026) and docs removed (June 2026)",
@@ -199,7 +199,7 @@
       },
       {
         "name": "Understanding Core Web Vitals and Google search results",
-        "url": "Google Search Central: Core Web Vitals",
+        "page": "Google Search Central: Core Web Vitals",
         "priority": "Medium",
         "covers": [
           "LCP within 2.5 s",
@@ -211,7 +211,7 @@
       },
       {
         "name": "Video SEO best practices",
-        "url": "Google Search Central: Video SEO best practices",
+        "page": "Google Search Central: Video SEO best practices",
         "priority": "Medium",
         "covers": [
           "Dedicated watch pages",
@@ -223,7 +223,7 @@
       },
       {
         "name": "Video (VideoObject, Clip, BroadcastEvent) structured data",
-        "url": "Google Search Central: Video structured data",
+        "page": "Google Search Central: Video structured data",
         "priority": "Medium",
         "covers": [
           "Required: name, thumbnailUrl, uploadDate",
@@ -235,7 +235,7 @@
       },
       {
         "name": "Google Search's reviews system and your website",
-        "url": "Google Search Central: Reviews system",
+        "page": "Google Search Central: Reviews system",
         "priority": "Medium",
         "covers": [
           "Evaluates first-party standalone review content, not user reviews",
@@ -246,7 +246,7 @@
       },
       {
         "name": "Google Search's core updates and your website",
-        "url": "Google Search Central: Google Search's core updates",
+        "page": "Google Search Central: Google Search's core updates",
         "priority": "Medium",
         "covers": [
           "Smaller core updates happen continually",
@@ -258,7 +258,7 @@
       },
       {
         "name": "Our principles for ranking results",
-        "url": "Google Search Central: Principles for ranking results",
+        "page": "Google Search Central: Principles for ranking results",
         "priority": "Medium",
         "covers": [
           "Users come first",
@@ -270,7 +270,7 @@
       },
       {
         "name": "Guidance on using third-party SEO tools, services, and advice",
-        "url": "Google Search Central: Do you need an SEO?",
+        "page": "Google Search Central: Do you need an SEO?",
         "priority": "Medium",
         "covers": [
           "Verify third-party (incl. AEO/GEO) advice against official guidance",
@@ -281,7 +281,7 @@
       },
       {
         "name": "Mobile site and mobile-first indexing best practices",
-        "url": "Google Search Central: Mobile-first indexing best practices",
+        "page": "Google Search Central: Mobile-first indexing best practices",
         "priority": "Medium",
         "covers": [
           "Google indexes and ranks the mobile version",
@@ -292,7 +292,7 @@
       },
       {
         "name": "Google Search Status Dashboard - Ranking history",
-        "url": "Google Search Status Dashboard: Ranking incident history",
+        "page": "Google Search Status Dashboard: Ranking incident history",
         "priority": "Medium",
         "covers": [
           "Dates of core and spam updates"
@@ -302,7 +302,7 @@
       },
       {
         "name": "Google Search's guidance about AI-generated content (blog + FAQ)",
-        "url": "Google Search Central blog (Feb 2023): Google Search's guidance about AI-generated content",
+        "page": "Google Search Central blog (Feb 2023): Google Search's guidance about AI-generated content",
         "priority": "Medium",
         "covers": [
           "Bylines where readers would expect them",

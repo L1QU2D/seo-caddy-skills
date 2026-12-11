@@ -56,7 +56,7 @@ Record for each:
 ## 4. Compare and recommend
 
 ```
-Top 3 for "<keyword>": 1. <domain> <url>  2. …  3. …
+Top 3 for "<keyword>": 1. <site> <page>  2. …  3. …
 SERP match: <score>/100 (<band>)
 
 | element | ours | top-3 benchmark | action |

@@ -1,7 +1,7 @@
 {
   "name": "seo-caddy",
   "displayName": "SEO Caddy",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Audit any page the way Google's own guidance does: E-E-A-T and Search Essentials scoring, AI Mode query fan-out coverage, and a match score against the top 3 results.",
   "author": {
     "name": "SEO Caddy",
